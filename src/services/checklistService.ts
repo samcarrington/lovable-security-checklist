@@ -7,11 +7,9 @@ import { isValidExternalUrl } from "@/lib/urlValidation";
  * Uses isValidExternalUrl to ensure only http/https protocols are allowed
  * This prevents XSS attacks via javascript:, data:, or other dangerous schemes
  */
-const safeUrlSchema = z
-  .string()
-  .refine((url) => isValidExternalUrl(url), {
-    message: "URL must use http or https protocol",
-  });
+const safeUrlSchema = z.string().refine((url) => isValidExternalUrl(url), {
+  message: "URL must use http or https protocol",
+});
 
 /**
  * Zod schema for checklist item validation

@@ -83,11 +83,15 @@ pnpm install --frozen-lockfile
 # Start development server (http://localhost:5173)
 pnpm run dev
 
-# Run linting
+# Run ESLint and Biome
 pnpm run lint
 
-# Fix linting issues automatically
+# Apply automatic lint fixes
 pnpm run lint:fix
+
+# Check or apply two-space formatting to a selected file
+pnpm run format:check src/App.tsx
+pnpm run format src/App.tsx
 ```
 
 ### Testing

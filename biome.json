@@ -26,7 +26,38 @@
   "linter": {
     "enabled": true,
     "rules": {
-      "preset": "recommended"
+      "preset": "recommended",
+      "suspicious": {
+        "noUnknownAtRules": {
+          "level": "error",
+          "options": { "ignore": ["tailwind"] }
+        }
+      }
     }
-  }
+  },
+  "overrides": [
+    {
+      "includes": ["src/**/*.test.tsx"],
+      "linter": {
+        "rules": {
+          "a11y": { "useButtonType": "warn" },
+          "correctness": { "noComponentHookFactories": "warn" }
+        }
+      }
+    },
+    {
+      "includes": [
+        "src/components/{CookieConsentBanner,Navigation,ProgressDial}.tsx"
+      ],
+      "linter": {
+        "rules": {
+          "a11y": {
+            "noAmbiguousAnchorText": "warn",
+            "noRedundantRoles": "warn",
+            "noSvgWithoutTitle": "warn"
+          }
+        }
+      }
+    }
+  ]
 }

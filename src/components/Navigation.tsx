@@ -106,17 +106,16 @@ const Navigation = () => {
       {/* Navigation */}
       <nav
         id="main-navigation"
-        role="navigation"
         aria-label="Main navigation"
         className={cn(
           "transition-all duration-300 ease-out",
           isMobile
             ? cn(
-                "fixed inset-0 z-40 bg-background/95 backdrop-blur-md flex flex-col items-center justify-center",
-                isOpen
-                  ? "opacity-100 visible"
-                  : "opacity-0 invisible pointer-events-none",
-              )
+              "fixed inset-0 z-40 bg-background/95 backdrop-blur-md flex flex-col items-center justify-center",
+              isOpen
+                ? "opacity-100 visible"
+                : "opacity-0 invisible pointer-events-none",
+            )
             : "mb-8",
         )}
       >

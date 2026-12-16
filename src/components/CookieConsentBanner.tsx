@@ -35,21 +35,21 @@ export function CookieConsentBanner() {
       buttonClasses="bg-primary text-primary-foreground hover:bg-primary/90 rounded-md px-4 py-2 text-sm font-medium transition-colors"
       declineButtonClasses="bg-transparent border border-border text-foreground hover:bg-accent rounded-md px-4 py-2 text-sm font-medium transition-colors"
       style={{
-        background: "hsl(var(--background))",
-        color: "hsl(var(--foreground))",
-        borderTop: "1px solid hsl(var(--border))",
+        background: "var(--background)",
+        color: "var(--foreground)",
+        borderTop: "1px solid var(--border)",
       }}
       buttonStyle={{
-        background: "hsl(var(--primary))",
-        color: "hsl(var(--primary-foreground))",
+        background: "var(--primary)",
+        color: "var(--primary-foreground)",
         borderRadius: "6px",
         padding: "8px 16px",
         margin: "0 4px",
       }}
       declineButtonStyle={{
         background: "transparent",
-        border: "1px solid hsl(var(--border))",
-        color: "hsl(var(--foreground))",
+        border: "1px solid var(--border)",
+        color: "var(--foreground)",
         borderRadius: "6px",
         padding: "8px 16px",
         margin: "0 4px",

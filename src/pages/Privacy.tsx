@@ -53,26 +53,22 @@ const Privacy = () => {
           <section className="mb-8">
             <SectionHeading className="text-xl mb-4">Cookies</SectionHeading>
             <Muted size="base" className="mb-4">
-              We use cookies and similar technologies to enhance your experience:
+              We use browser storage and analytics cookies to enhance your experience:
             </Muted>
             <ul className="list-disc list-inside text-muted-foreground space-y-2 ml-4">
               <li>
-                <strong className="text-foreground">Essential cookies:</strong> Required for the site to
-                function properly, including storing your checklist progress
+                <strong className="text-foreground">Local browser storage:</strong> Stores checklist progress,
+                theme preference, and your analytics consent choice on this device
               </li>
               <li>
                 <strong className="text-foreground">Analytics cookies:</strong> Used only with your consent to
                 track anonymous usage patterns
               </li>
-              <li>
-                <strong className="text-foreground">Preference cookies:</strong> Remember your settings like
-                theme preference (light/dark mode)
-              </li>
             </ul>
             <Muted size="base" className="mt-4">
-              You can control cookie preferences through our consent banner.
-              Essential cookies cannot be disabled as they are required for basic
-              functionality.
+              You can control analytics cookies through our consent banner. Local
+              checklist progress is stored only in your browser and can be cleared
+              by clearing site data in your browser settings.
             </Muted>
           </section>
 

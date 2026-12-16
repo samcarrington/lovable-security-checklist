@@ -220,6 +220,21 @@ describe('analytics', () => {
 
       expect(state).toBeNull();
     });
+
+    test('returns null and does not throw when localStorage.getItem throws', () => {
+      localStorageMock.getItem.mockImplementation(() => {
+        throw new Error('localStorage unavailable');
+      });
+
+      expect(() => getConsentState()).not.toThrow();
+      expect(getConsentState()).toBeNull();
+    });
+
+    test('returns null for invalid stored consent values', () => {
+      localStorageMock.getItem.mockReturnValue('maybe');
+
+      expect(getConsentState()).toBeNull();
+    });
   });
 
   describe('Event Queuing', () => {

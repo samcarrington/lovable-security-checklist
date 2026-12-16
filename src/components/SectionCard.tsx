@@ -17,6 +17,7 @@ import {
   trackCheckboxToggle, 
   trackSectionComplete, 
   trackClearAll,
+  pushEvent,
   trackExternalLinkClick 
 } from '@/lib/analytics';
 import { isValidExternalUrl } from '@/lib/urlValidation';
@@ -144,7 +145,26 @@ const SectionCard = memo(function SectionCard({ section, checkedItems, onItemTog
       }
       // Track clear all event before unchecking
       trackClearAll(section.id, section.title);
-      itemsToUncheck.forEach(id => onItemToggle(id, false));
+      itemsToUncheck.forEach(id => {
+        onItemToggle(id, false);
+      });
+    }
+  }, [section.items, section.id, section.title, checkedItems, onItemToggle]);
+
+  const handleCheckSection = useCallback(() => {
+    const itemsToCheck = section.items
+      .filter(item => !checkedItems[item.id])
+      .map(item => item.id);
+
+    if (itemsToCheck.length > 0) {
+      pushEvent('check_all', {
+        section_id: section.id,
+        section_title: section.title,
+        item_count: itemsToCheck.length,
+      });
+      itemsToCheck.forEach(id => {
+        onItemToggle(id, true);
+      });
     }
   }, [section.items, section.id, section.title, checkedItems, onItemToggle]);
 
@@ -176,7 +196,7 @@ const SectionCard = memo(function SectionCard({ section, checkedItems, onItemTog
   return (
     <Card 
       ref={cardRef}
-      className={`hover:border-primary/50 transition-all duration-300 relative overflow-hidden border-2 ${
+      className={`transition-colors duration-300 relative overflow-hidden border-2 ${
         isFullyComplete 
         ? 'border-amber-400' 
         : 'border-transparent'
@@ -207,8 +227,19 @@ const SectionCard = memo(function SectionCard({ section, checkedItems, onItemTog
                 variant="ghost"
                 size="sm"
                 type="button"
+                className="text-sm text-muted-foreground hover:text-primary"
+                onClick={handleCheckSection}
+                disabled={isFullyComplete}
+              >
+                Check all
+              </Button>
+              <Button
+                variant="ghost"
+                size="sm"
+                type="button"
                 className="text-sm text-muted-foreground hover:text-destructive"
                 onClick={handleClearSection}
+                disabled={section.items.every(item => !checkedItems[item.id])}
               >
                 Clear all
               </Button>

@@ -1,0 +1,7 @@
+minimumReleaseAge: 4320
+minimumReleaseAgeStrict: true
+saveExact: true
+strictPeerDependencies: true
+allowBuilds:
+  '@swc/core': false
+  esbuild: false

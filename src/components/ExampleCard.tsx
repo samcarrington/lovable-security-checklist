@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import { Eye, Download, FileText } from "lucide-react";
 import type { ExampleItem } from "@/types/examples";
 import { fetchExampleContent } from "@/services/examplesService";
-import MarkdownViewer from "./MarkdownViewer";
 import { cn } from "@/lib/utils";
+
+const MarkdownViewer = lazy(() => import("./MarkdownViewer"));
 
 interface ExampleCardProps {
   example: ExampleItem;
@@ -122,13 +123,15 @@ const ExampleCard = ({ example, hideTitle = false }: ExampleCardProps) => {
 
       {/* Markdown Viewer Modal */}
       {content && (
-        <MarkdownViewer
-          content={content}
-          filename={example.filename}
-          downloadUrl={example.path}
-          isOpen={isViewerOpen}
-          onClose={() => setIsViewerOpen(false)}
-        />
+        <Suspense fallback={null}>
+          <MarkdownViewer
+            content={content}
+            filename={example.filename}
+            downloadUrl={example.path}
+            isOpen={isViewerOpen}
+            onClose={() => setIsViewerOpen(false)}
+          />
+        </Suspense>
       )}
     </>
   );

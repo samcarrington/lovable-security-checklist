@@ -29,11 +29,28 @@ export const CONSENT_STORAGE_KEY = 'consent_state';
 /** Maximum number of events to queue before consent (FIFO eviction) */
 export const MAX_QUEUE_SIZE = 100;
 
+const VALID_CONSENT_STATES = new Set<string>([
+  ConsentState.GRANTED,
+  ConsentState.DENIED,
+]);
+
 /** Queue for events captured before consent is granted */
 let eventQueue: Array<Record<string, unknown>> = [];
 
 /** Track whether consent has been granted this session */
 let consentGranted = false;
+
+function readStoredConsent(): ConsentState | null {
+  try {
+    const value = localStorage.getItem(CONSENT_STORAGE_KEY);
+    return value && VALID_CONSENT_STATES.has(value) ? (value as ConsentState) : null;
+  } catch (error) {
+    if (import.meta.env.DEV) {
+      console.warn('[Analytics] Failed to read consent state:', error);
+    }
+    return null;
+  }
+}
 
 /**
  * Update GTM consent state and persist to localStorage
@@ -101,7 +118,7 @@ function flushEventQueue(): void {
  * Should be called early in the app lifecycle
  */
 export function restoreConsent(): void {
-  const savedConsent = localStorage.getItem(CONSENT_STORAGE_KEY) as ConsentState | null;
+  const savedConsent = readStoredConsent();
 
   if (savedConsent) {
     updateConsent(savedConsent);
@@ -117,7 +134,7 @@ export function restoreConsent(): void {
  * @returns The current consent state or null if not set
  */
 export function getConsentState(): ConsentState | null {
-  return localStorage.getItem(CONSENT_STORAGE_KEY) as ConsentState | null;
+  return readStoredConsent();
 }
 
 /**

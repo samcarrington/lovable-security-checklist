@@ -4,7 +4,7 @@ import '@testing-library/jest-dom';
 import { MemoryRouter } from 'react-router-dom';
 import AgenticEngineering from './AgenticEngineering';
 import * as resourcesService from '@/services/resourcesService';
-import type { ResourcePage } from '@/types/resources';
+import type { ResourceCategory, ResourceLink, ResourcePage } from '@/types/resources';
 
 // Mock the resources service
 vi.mock('@/services/resourcesService', () => ({
@@ -34,11 +34,11 @@ vi.mock('@/components/GradientBackground', () => ({
 
 // Mock ResourceCategoryCard component
 vi.mock('@/components/ResourceCategoryCard', () => ({
-  default: ({ category }: { category: any }) => (
+  default: ({ category }: { category: ResourceCategory }) => (
     <div data-testid={`category-${category.id}`} className="resource-category">
       <h3 data-testid={`category-title-${category.id}`}>{category.title}</h3>
       <ul>
-        {category.links.map((link: any) => (
+        {category.links.map((link: ResourceLink) => (
           <li key={link.id}>
             <a href={link.url}>{link.title}</a>
           </li>

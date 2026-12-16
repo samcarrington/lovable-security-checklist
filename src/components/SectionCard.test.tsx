@@ -66,6 +66,42 @@ describe('SectionCard', () => {
     expect(mockOnItemToggle).toHaveBeenCalledWith('item1', true);
   });
 
+  test('Check all button checks only incomplete items', () => {
+    const mockCheckedItems: Record<string, boolean> = {
+      item1: true,
+    };
+    const mockOnItemToggle = vi.fn();
+
+    render(
+      <SectionCard
+        section={mockSection}
+        checkedItems={mockCheckedItems}
+        onItemToggle={mockOnItemToggle}
+      />
+    );
+
+    fireEvent.click(screen.getByText('Check all'));
+
+    expect(mockOnItemToggle).toHaveBeenCalledTimes(2);
+    expect(mockOnItemToggle).toHaveBeenCalledWith('item2', true);
+    expect(mockOnItemToggle).toHaveBeenCalledWith('item3', true);
+    expect(mockOnItemToggle).not.toHaveBeenCalledWith('item1', true);
+  });
+
+  test('Clear all button is disabled when no items are checked', () => {
+    const mockOnItemToggle = vi.fn();
+
+    render(
+      <SectionCard
+        section={mockSection}
+        checkedItems={{}}
+        onItemToggle={mockOnItemToggle}
+      />
+    );
+
+    expect(screen.getByText('Clear all')).toBeDisabled();
+  });
+
   // Test that clicking "Clear all" button unchecks all checked items
   test('clicking Clear all button unchecks all checked items', () => {
     // Set up mock with item1 and item3 checked

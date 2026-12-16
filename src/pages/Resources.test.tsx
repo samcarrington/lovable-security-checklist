@@ -5,6 +5,7 @@ import { MemoryRouter } from 'react-router-dom';
 import Resources from './Resources';
 import * as examplesService from '@/services/examplesService';
 import type { ExamplesManifest } from '@/types/examples';
+import type { ExampleItem } from '@/types/examples';
 
 // Mock the examples service
 vi.mock('@/services/examplesService', () => ({
@@ -32,7 +33,7 @@ vi.mock('@/components/GradientBackground', () => ({
 
 // Mock ExampleCard component
 vi.mock('@/components/ExampleCard', () => ({
-  default: ({ example }: { example: any }) => (
+  default: ({ example }: { example: ExampleItem }) => (
     <div data-testid={`example-card-${example.id}`} className="example-card">
       {example.title}
     </div>

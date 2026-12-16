@@ -72,6 +72,18 @@ describe('App', () => {
       });
     });
 
+    test('tracks initial route only once and does not retrack on rerender', async () => {
+      const { rerender } = render(<App />);
+
+      await waitFor(() => {
+        expect(analytics.trackPageView).toHaveBeenCalledTimes(1);
+      });
+
+      rerender(<App />);
+
+      expect(analytics.trackPageView).toHaveBeenCalledTimes(1);
+    });
+
     test('calls trackPageView with pathname "/" on initial load', async () => {
       window.history.pushState({}, 'Test', '/');
 
@@ -186,7 +198,7 @@ describe('App', () => {
     });
 
     test('CookieConsentBanner is not shown when consent is already given', async () => {
-      vi.mocked(analytics.getConsentState).mockReturnValue('granted');
+      vi.mocked(analytics.getConsentState).mockReturnValue(analytics.ConsentState.GRANTED);
 
       render(<App />);
 
@@ -198,7 +210,7 @@ describe('App', () => {
     });
 
     test('CookieConsentBanner is not shown when consent is already denied', async () => {
-      vi.mocked(analytics.getConsentState).mockReturnValue('denied');
+      vi.mocked(analytics.getConsentState).mockReturnValue(analytics.ConsentState.DENIED);
 
       render(<App />);
 

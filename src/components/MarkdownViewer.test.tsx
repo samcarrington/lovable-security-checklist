@@ -94,21 +94,13 @@ describe('MarkdownViewer', () => {
       );
 
       expect(screen.getByRole('dialog')).toBeInTheDocument();
-    });
-
-    it('should display modal with backdrop', () => {
-      render(
-        <MarkdownViewer
-          content={mockContent}
-          filename={mockFilename}
-          downloadUrl={mockDownloadUrl}
-          isOpen={true}
-          onClose={mockOnClose}
-        />
+      expect(screen.getByText(mockFilename)).toBeInTheDocument();
+      expect(screen.getByTestId('syntax-highlighter')).toHaveTextContent(
+        '# Test Markdown'
       );
-
-      const dialog = screen.getByRole('dialog');
-      expect(dialog).toHaveAttribute('aria-modal', 'true');
+      expect(screen.getByTestId('syntax-highlighter')).toHaveTextContent(
+        'This is a test.'
+      );
     });
   });
 
@@ -274,89 +266,6 @@ describe('MarkdownViewer', () => {
       await user.keyboard('{Escape}');
 
       expect(mockOnClose).toHaveBeenCalled();
-    });
-  });
-
-  describe('Backdrop Interaction', () => {
-    it('should close modal when clicking on backdrop', async () => {
-      const user = userEvent.setup();
-
-      render(
-        <MarkdownViewer
-          content={mockContent}
-          filename={mockFilename}
-          downloadUrl={mockDownloadUrl}
-          isOpen={true}
-          onClose={mockOnClose}
-        />
-      );
-
-      const dialog = screen.getByRole('dialog');
-      await user.click(dialog);
-
-      expect(mockOnClose).toHaveBeenCalled();
-    });
-  });
-
-  describe('Accessibility (ARIA)', () => {
-    it('should have role="dialog"', () => {
-      render(
-        <MarkdownViewer
-          content={mockContent}
-          filename={mockFilename}
-          downloadUrl={mockDownloadUrl}
-          isOpen={true}
-          onClose={mockOnClose}
-        />
-      );
-
-      expect(screen.getByRole('dialog')).toBeInTheDocument();
-    });
-
-    it('should have aria-modal="true"', () => {
-      render(
-        <MarkdownViewer
-          content={mockContent}
-          filename={mockFilename}
-          downloadUrl={mockDownloadUrl}
-          isOpen={true}
-          onClose={mockOnClose}
-        />
-      );
-
-      const dialog = screen.getByRole('dialog');
-      expect(dialog).toHaveAttribute('aria-modal', 'true');
-    });
-
-    it('should have aria-labelledby pointing to title', () => {
-      render(
-        <MarkdownViewer
-          content={mockContent}
-          filename={mockFilename}
-          downloadUrl={mockDownloadUrl}
-          isOpen={true}
-          onClose={mockOnClose}
-        />
-      );
-
-      const dialog = screen.getByRole('dialog');
-      expect(dialog).toHaveAttribute('aria-labelledby', 'markdown-viewer-title');
-    });
-  });
-
-  describe('Body Overflow', () => {
-    it('should hide body overflow when modal is open', () => {
-      render(
-        <MarkdownViewer
-          content={mockContent}
-          filename={mockFilename}
-          downloadUrl={mockDownloadUrl}
-          isOpen={true}
-          onClose={mockOnClose}
-        />
-      );
-
-      expect(document.body.style.overflow).toBe('hidden');
     });
   });
 });

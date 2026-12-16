@@ -1,6 +1,6 @@
-import type { ResourcesData, ResourcePage } from "@/types/resources";
-import { isValidExternalUrl } from "@/lib/urlValidation";
 import { z } from "zod";
+import { isValidExternalUrl } from "@/lib/urlValidation";
+import type { ResourcePage, ResourcesData } from "@/types/resources";
 
 const RESOURCES_URL = "/resources-data.json";
 
@@ -40,11 +40,13 @@ const resourcesDataSchema = z.object({
  */
 export async function fetchResourcesData(): Promise<ResourcesData> {
   const response = await fetch(RESOURCES_URL);
-  
+
   if (!response.ok) {
-    throw new Error(`Failed to fetch resources data: ${response.status} ${response.statusText}`);
+    throw new Error(
+      `Failed to fetch resources data: ${response.status} ${response.statusText}`,
+    );
   }
-  
+
   const data = await response.json();
   return resourcesDataSchema.parse(data) satisfies ResourcesData;
 }

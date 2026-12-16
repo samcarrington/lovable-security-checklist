@@ -1,6 +1,6 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
-import { PageTitle, Lead, Mono } from "./typography";
+import { Lead, Mono, PageTitle } from "./typography";
 
 /* =============================================================================
    PAGE HEADER COMPONENT
@@ -11,15 +11,18 @@ interface PageHeaderProps extends React.HTMLAttributes<HTMLElement> {
   children: React.ReactNode;
 }
 
-interface PageHeaderTitleProps extends React.HTMLAttributes<HTMLHeadingElement> {
+interface PageHeaderTitleProps
+  extends React.HTMLAttributes<HTMLHeadingElement> {
   children: React.ReactNode;
 }
 
-interface PageHeaderDescriptionProps extends React.HTMLAttributes<HTMLParagraphElement> {
+interface PageHeaderDescriptionProps
+  extends React.HTMLAttributes<HTMLParagraphElement> {
   children: React.ReactNode;
 }
 
-interface PageHeaderMetaProps extends React.HTMLAttributes<HTMLParagraphElement> {
+interface PageHeaderMetaProps
+  extends React.HTMLAttributes<HTMLParagraphElement> {
   children: React.ReactNode;
 }
 

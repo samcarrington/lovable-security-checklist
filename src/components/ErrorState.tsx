@@ -4,7 +4,9 @@ const ErrorState = ({ error }: { error: string }) => (
   <GradientBackground intensity={20} brightness={95}>
     <div className="flex min-h-screen items-center justify-center">
       <div className="text-center max-w-md p-6 bg-destructive/10 rounded-sm border border-destructive">
-        <h2 className="text-xl font-semibold text-destructive mb-2">Something went wrong</h2>
+        <h2 className="text-xl font-semibold text-destructive mb-2">
+          Something went wrong
+        </h2>
         <p className="text-destructive/80">{error}</p>
         <button
           type="button"

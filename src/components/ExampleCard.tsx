@@ -1,8 +1,8 @@
+import { Download, Eye, FileText } from "lucide-react";
 import { lazy, Suspense, useState } from "react";
-import { Eye, Download, FileText } from "lucide-react";
-import type { ExampleItem } from "@/types/examples";
-import { fetchExampleContent } from "@/services/examplesService";
 import { cn } from "@/lib/utils";
+import { fetchExampleContent } from "@/services/examplesService";
+import type { ExampleItem } from "@/types/examples";
 
 const MarkdownViewer = lazy(() => import("./MarkdownViewer"));
 
@@ -55,15 +55,15 @@ const ExampleCard = ({ example, hideTitle = false }: ExampleCardProps) => {
           "group relative flex flex-col p-4 rounded-sm border border-border bg-card",
           "hover:border-primary transition-colors duration-150",
           // Remove border and padding when used in hero context (title shown externally)
-          hideTitle && "border-0 p-0 bg-transparent"
+          hideTitle && "border-0 p-0 bg-transparent",
         )}
       >
         {/* Title with icon - no decorative background */}
         {!hideTitle && (
           <div className="flex items-start gap-3 mb-3">
-            <FileText 
-              className="h-5 w-5 text-muted-foreground flex-shrink-0 mt-0.5" 
-              aria-hidden="true" 
+            <FileText
+              className="h-5 w-5 text-muted-foreground flex-shrink-0 mt-0.5"
+              aria-hidden="true"
             />
             <h3 className="font-semibold text-foreground group-hover:text-primary transition-colors">
               {example.title}
@@ -72,10 +72,12 @@ const ExampleCard = ({ example, hideTitle = false }: ExampleCardProps) => {
         )}
 
         {/* Description */}
-        <p className={cn(
-          "text-sm text-muted-foreground mb-4",
-          !hideTitle && "line-clamp-2"
-        )}>
+        <p
+          className={cn(
+            "text-sm text-muted-foreground mb-4",
+            !hideTitle && "line-clamp-2",
+          )}
+        >
           {example.description}
         </p>
 
@@ -90,7 +92,7 @@ const ExampleCard = ({ example, hideTitle = false }: ExampleCardProps) => {
               "bg-secondary text-secondary-foreground hover:bg-secondary/80",
               "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
               "disabled:opacity-50 disabled:cursor-not-allowed",
-              "transition-colors"
+              "transition-colors",
             )}
             aria-label={`View ${example.title}`}
           >
@@ -104,7 +106,7 @@ const ExampleCard = ({ example, hideTitle = false }: ExampleCardProps) => {
               "inline-flex items-center justify-center px-3 py-2 min-h-[44px] rounded-sm text-sm font-medium",
               "border border-border text-foreground hover:bg-accent",
               "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-              "transition-colors"
+              "transition-colors",
             )}
             aria-label={`Download ${example.title}`}
           >

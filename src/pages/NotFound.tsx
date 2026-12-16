@@ -1,7 +1,7 @@
-import { useLocation } from "react-router-dom";
 import { useEffect } from "react";
-import { PageTitle, Lead } from "@/components/ui/typography";
+import { useLocation } from "react-router-dom";
 import { TextLink } from "@/components/ui/link";
+import { Lead, PageTitle } from "@/components/ui/typography";
 
 const NotFound = () => {
   const location = useLocation();
@@ -11,7 +11,7 @@ const NotFound = () => {
     if (import.meta.env.DEV) {
       console.error(
         "404 Error: User attempted to access non-existent route:",
-        location.pathname
+        location.pathname,
       );
     }
   }, [location.pathname]);

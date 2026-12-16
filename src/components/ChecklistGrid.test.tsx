@@ -1,7 +1,7 @@
-import { describe, it, expect, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+import type { ChecklistSection } from "@/services/checklistService";
 import ChecklistGrid from "./ChecklistGrid";
-import { ChecklistSection } from "@/services/checklistService";
 
 const mockSections: ChecklistSection[] = [
   {
@@ -29,7 +29,7 @@ describe("ChecklistGrid", () => {
         sections={mockSections}
         checkedItems={{}}
         onItemToggle={mockToggle}
-      />
+      />,
     );
 
     expect(screen.getByText("Test Section 1")).toBeInTheDocument();
@@ -43,7 +43,7 @@ describe("ChecklistGrid", () => {
         sections={[]}
         checkedItems={{}}
         onItemToggle={mockToggle}
-      />
+      />,
     );
 
     const grid = container.querySelector(".grid");
@@ -59,7 +59,7 @@ describe("ChecklistGrid", () => {
         sections={mockSections}
         checkedItems={checkedItems}
         onItemToggle={mockToggle}
-      />
+      />,
     );
 
     // Verify sections are rendered (items are in labels but labels might be empty)

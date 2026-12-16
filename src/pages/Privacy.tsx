@@ -1,10 +1,10 @@
 import { Link } from "react-router-dom";
-import GradientBackground from "@/components/GradientBackground";
-import { ThemeToggle } from "@/components/ThemeToggle";
-import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
-import { PageTitle, SectionHeading, Muted } from "@/components/ui/typography";
+import GradientBackground from "@/components/GradientBackground";
+import Navigation from "@/components/Navigation";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { TextLink } from "@/components/ui/link";
+import { Muted, PageTitle, SectionHeading } from "@/components/ui/typography";
 
 /**
  * Privacy Policy page component.
@@ -40,12 +40,13 @@ const Privacy = () => {
               </li>
               <li>Anonymous usage analytics when you provide consent</li>
               <li>
-                Technical information such as browser type and device information
+                Technical information such as browser type and device
+                information
               </li>
             </ul>
             <Muted size="base" className="mt-4">
-              We do not collect any personally identifiable information (PII) such
-              as names, email addresses, or contact details.
+              We do not collect any personally identifiable information (PII)
+              such as names, email addresses, or contact details.
             </Muted>
           </section>
 
@@ -53,22 +54,26 @@ const Privacy = () => {
           <section className="mb-8">
             <SectionHeading className="text-xl mb-4">Cookies</SectionHeading>
             <Muted size="base" className="mb-4">
-              We use browser storage and analytics cookies to enhance your experience:
+              We use browser storage and analytics cookies to enhance your
+              experience:
             </Muted>
             <ul className="list-disc list-inside text-muted-foreground space-y-2 ml-4">
               <li>
-                <strong className="text-foreground">Local browser storage:</strong> Stores checklist progress,
-                theme preference, and your analytics consent choice on this device
+                <strong className="text-foreground">
+                  Local browser storage:
+                </strong>{" "}
+                Stores checklist progress, theme preference, and your analytics
+                consent choice on this device
               </li>
               <li>
-                <strong className="text-foreground">Analytics cookies:</strong> Used only with your consent to
-                track anonymous usage patterns
+                <strong className="text-foreground">Analytics cookies:</strong>{" "}
+                Used only with your consent to track anonymous usage patterns
               </li>
             </ul>
             <Muted size="base" className="mt-4">
-              You can control analytics cookies through our consent banner. Local
-              checklist progress is stored only in your browser and can be cleared
-              by clearing site data in your browser settings.
+              You can control analytics cookies through our consent banner.
+              Local checklist progress is stored only in your browser and can be
+              cleared by clearing site data in your browser settings.
             </Muted>
           </section>
 
@@ -91,8 +96,8 @@ const Privacy = () => {
             </ul>
             <Muted size="base" className="mt-4">
               All analytics data is anonymized and cannot be used to identify
-              individual users. We use Google Tag Manager with Consent Mode v2 to
-              ensure analytics only runs when you have granted permission.
+              individual users. We use Google Tag Manager with Consent Mode v2
+              to ensure analytics only runs when you have granted permission.
             </Muted>
           </section>
 
@@ -100,8 +105,8 @@ const Privacy = () => {
           <section className="mb-8">
             <SectionHeading className="text-xl mb-4">Contact Us</SectionHeading>
             <Muted size="base" className="mb-4">
-              If you have any questions about this Privacy Policy or how we handle
-              your data, please reach out to us:
+              If you have any questions about this Privacy Policy or how we
+              handle your data, please reach out to us:
             </Muted>
             <Muted size="base">
               Email:{" "}

@@ -1,6 +1,6 @@
-import { useState, useEffect, useCallback } from "react";
-import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
+import { useCallback, useEffect, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { cn } from "@/lib/utils";
 
 interface NavLink {
@@ -59,7 +59,7 @@ const Navigation = () => {
   }, [isOpen]);
 
   const toggleMenu = useCallback(() => {
-    setOpenPath((prev) => prev === null ? location.pathname : null);
+    setOpenPath((prev) => (prev === null ? location.pathname : null));
   }, [location.pathname]);
 
   const handleLinkClick = useCallback(() => {
@@ -115,9 +115,9 @@ const Navigation = () => {
                 "fixed inset-0 z-40 bg-background/95 backdrop-blur-md flex flex-col items-center justify-center",
                 isOpen
                   ? "opacity-100 visible"
-                  : "opacity-0 invisible pointer-events-none"
+                  : "opacity-0 invisible pointer-events-none",
               )
-            : "mb-8"
+            : "mb-8",
         )}
       >
         <ul
@@ -125,7 +125,7 @@ const Navigation = () => {
             "flex gap-2",
             isMobile
               ? "flex-col items-center gap-4"
-              : "flex-row flex-wrap items-center justify-center"
+              : "flex-row flex-wrap items-center justify-center",
           )}
         >
           {navLinks.map((link) => (
@@ -139,7 +139,7 @@ const Navigation = () => {
                   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
                   isActive(link.to)
                     ? "bg-primary/20 text-primary font-semibold"
-                    : "text-muted-foreground"
+                    : "text-muted-foreground",
                 )}
                 aria-current={isActive(link.to) ? "page" : undefined}
               >

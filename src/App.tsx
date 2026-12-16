@@ -1,9 +1,9 @@
-import { Suspense, lazy, useEffect } from "react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { ThemeProvider } from "next-themes";
+import { lazy, Suspense, useEffect } from "react";
+import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
-import { ThemeProvider } from "next-themes";
 import { CookieConsentBanner } from "./components/CookieConsentBanner";
 import { restoreConsent, trackPageView } from "./lib/analytics";
 
@@ -22,7 +22,7 @@ const RouteAnalytics = () => {
   useEffect(() => {
     trackPageView(
       `${location.pathname}${location.search}`,
-      document.title || "Security Checklist"
+      document.title || "Security Checklist",
     );
   }, [location.pathname, location.search]);
 
@@ -47,7 +47,10 @@ const App = () => {
                 <Route path="/privacy" element={<Privacy />} />
                 <Route path="/resources" element={<Resources />} />
                 <Route path="/owasp-links" element={<OWASPLinks />} />
-                <Route path="/agentic-engineering" element={<AgenticEngineering />} />
+                <Route
+                  path="/agentic-engineering"
+                  element={<AgenticEngineering />}
+                />
                 {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
                 <Route path="*" element={<NotFound />} />
               </Routes>

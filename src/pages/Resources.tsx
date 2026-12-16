@@ -1,23 +1,23 @@
-import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-import type { ExamplesManifest } from "@/types/examples";
-import { fetchExamplesManifest } from "@/services/examplesService";
-import GradientBackground from "@/components/GradientBackground";
-import Navigation from "@/components/Navigation";
-import { ThemeToggle } from "@/components/ThemeToggle";
-import LoadingState from "@/components/LoadingState";
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import ErrorState from "@/components/ErrorState";
 import ExampleCard from "@/components/ExampleCard";
 import Footer from "@/components/Footer";
-import { cn } from "@/lib/utils";
+import GradientBackground from "@/components/GradientBackground";
+import LoadingState from "@/components/LoadingState";
+import Navigation from "@/components/Navigation";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { PageHeader } from "@/components/ui/page-header";
 import {
+  Mono,
+  Muted,
   SectionHeading,
   SubHeading,
-  Muted,
-  Mono,
 } from "@/components/ui/typography";
+import { cn } from "@/lib/utils";
+import { fetchExamplesManifest } from "@/services/examplesService";
+import type { ExamplesManifest } from "@/types/examples";
 
 /**
  * Resources landing page displaying examples and links to reference pages.

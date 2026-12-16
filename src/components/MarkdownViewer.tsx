@@ -1,18 +1,18 @@
+import { Check, Copy, Download, X } from "lucide-react";
+import { useTheme } from "next-themes";
 import { useState } from "react";
-import { X, Download, Copy, Check } from "lucide-react";
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
 import {
   oneDark,
   oneLight,
 } from "react-syntax-highlighter/dist/esm/styles/prism";
-import { useTheme } from "next-themes";
-import { cn } from "@/lib/utils";
 import {
   Dialog,
   DialogContent,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { cn } from "@/lib/utils";
 
 interface MarkdownViewerProps {
   content: string;
@@ -52,7 +52,7 @@ const MarkdownViewer = ({
       <DialogContent
         aria-describedby={undefined}
         className={cn(
-          "w-[calc(100vw-2rem)] max-w-4xl max-h-[85vh] flex flex-col overflow-hidden p-0"
+          "w-[calc(100vw-2rem)] max-w-4xl max-h-[85vh] flex flex-col overflow-hidden p-0",
         )}
       >
         <DialogHeader className="flex-row items-center justify-between space-y-0 px-6 py-4 border-b border-border text-left">

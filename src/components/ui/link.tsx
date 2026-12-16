@@ -1,5 +1,5 @@
-import * as React from "react";
 import { ExternalLink as ExternalLinkIcon } from "lucide-react";
+import * as React from "react";
 import { cn } from "@/lib/utils";
 
 /* =============================================================================
@@ -11,7 +11,8 @@ import { cn } from "@/lib/utils";
  * ExternalLink - Link to external resources
  * Includes external link icon and proper security attributes
  */
-interface ExternalLinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
+interface ExternalLinkProps
+  extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
   children: React.ReactNode;
   /** Show the external link icon (default: true) */
   showIcon?: boolean;
@@ -19,8 +20,22 @@ interface ExternalLinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElement
   onTrackClick?: () => void;
 }
 
-export const ExternalLink = React.forwardRef<HTMLAnchorElement, ExternalLinkProps>(
-  ({ className, children, href, showIcon = true, onTrackClick, onClick, ...props }, ref) => {
+export const ExternalLink = React.forwardRef<
+  HTMLAnchorElement,
+  ExternalLinkProps
+>(
+  (
+    {
+      className,
+      children,
+      href,
+      showIcon = true,
+      onTrackClick,
+      onClick,
+      ...props
+    },
+    ref,
+  ) => {
     const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
       if (onTrackClick) {
         onTrackClick();
@@ -38,16 +53,18 @@ export const ExternalLink = React.forwardRef<HTMLAnchorElement, ExternalLinkProp
         rel="noopener noreferrer"
         className={cn(
           "text-primary hover:underline inline-flex items-center gap-1",
-          className
+          className,
         )}
         onClick={handleClick}
         {...props}
       >
         {children}
-        {showIcon && <ExternalLinkIcon className="h-3.5 w-3.5" aria-hidden="true" />}
+        {showIcon && (
+          <ExternalLinkIcon className="h-3.5 w-3.5" aria-hidden="true" />
+        )}
       </a>
     );
-  }
+  },
 );
 ExternalLink.displayName = "ExternalLink";
 
@@ -65,12 +82,12 @@ export const TextLink = React.forwardRef<HTMLAnchorElement, TextLinkProps>(
       ref={ref}
       className={cn(
         "text-primary hover:underline underline-offset-4 transition-colors",
-        className
+        className,
       )}
       {...props}
     >
       {children}
     </a>
-  )
+  ),
 );
 TextLink.displayName = "TextLink";

@@ -1,5 +1,5 @@
-import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
 import ChecklistHeader from "./ChecklistHeader";
 
 describe("ChecklistHeader", () => {
@@ -13,14 +13,14 @@ describe("ChecklistHeader", () => {
     render(<ChecklistHeader title="Test" totalProgress={0} />);
 
     expect(
-      screen.getByText(/Use this list\* to set areas of priority/i)
+      screen.getByText(/Use this list\* to set areas of priority/i),
     ).toBeInTheDocument();
     expect(screen.getByText(/The list is not exhaustive/i)).toBeInTheDocument();
   });
 
   it("passes progress to ProgressDial component", () => {
     const { container } = render(
-      <ChecklistHeader title="Test" totalProgress={75} />
+      <ChecklistHeader title="Test" totalProgress={75} />,
     );
 
     const progressDial = container.querySelector('[role="progressbar"]');

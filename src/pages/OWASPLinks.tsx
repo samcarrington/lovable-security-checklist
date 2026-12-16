@@ -1,16 +1,16 @@
-import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
-import type { ResourcePage } from "@/types/resources";
-import { fetchOWASPResources } from "@/services/resourcesService";
-import GradientBackground from "@/components/GradientBackground";
-import Navigation from "@/components/Navigation";
-import { ThemeToggle } from "@/components/ThemeToggle";
-import LoadingState from "@/components/LoadingState";
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import ErrorState from "@/components/ErrorState";
-import ResourceCategoryCard from "@/components/ResourceCategoryCard";
 import Footer from "@/components/Footer";
+import GradientBackground from "@/components/GradientBackground";
+import LoadingState from "@/components/LoadingState";
+import Navigation from "@/components/Navigation";
+import ResourceCategoryCard from "@/components/ResourceCategoryCard";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { PageHeader } from "@/components/ui/page-header";
+import { fetchOWASPResources } from "@/services/resourcesService";
+import type { ResourcePage } from "@/types/resources";
 
 /**
  * OWASP Links page displaying categorized security resources.
@@ -47,12 +47,12 @@ const OWASPLinks = () => {
 
   const totalLinks = resources.categories.reduce(
     (sum, cat) => sum + cat.links.length,
-    0
+    0,
   );
 
   return (
     <GradientBackground intensity={50} brightness={89}>
-        <div className="container pt-16 md:pt-8 pb-8 px-4 mx-auto max-w-5xl">
+      <div className="container pt-16 md:pt-8 pb-8 px-4 mx-auto max-w-5xl">
         <ThemeToggle />
         <Navigation />
 
@@ -70,7 +70,8 @@ const OWASPLinks = () => {
           <PageHeader>
             <PageHeader.Title>{resources.title}</PageHeader.Title>
             <PageHeader.Meta>
-              {totalLinks} resources across {resources.categories.length} categories
+              {totalLinks} resources across {resources.categories.length}{" "}
+              categories
             </PageHeader.Meta>
             <PageHeader.Description className="max-w-3xl">
               {resources.description}

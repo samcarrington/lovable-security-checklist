@@ -18,7 +18,9 @@ export const ThemeToggle = () => {
       size="icon"
       onClick={handleThemeToggle}
       className="fixed top-4 right-4"
-      aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+      aria-label={
+        theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
+      }
     >
       {theme === "dark" ? (
         <Sun className="h-5 w-5" />

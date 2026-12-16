@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react';
 import { cn } from '@/lib/utils';
 import { CircleGauge } from 'lucide-react';
 
@@ -16,18 +15,8 @@ interface ProgressDialProps {
  * It includes an animated progress arc and a percentage label.
  */
 const ProgressDial = ({ percentage, size = 'md', className }: ProgressDialProps) => {
-  // State to control animation when the percentage changes
-  const [isAnimating, setIsAnimating] = useState(false);
-
   // Ensure the percentage value is clamped between 0 and 100
   const safePercentage = Math.min(100, Math.max(0, percentage));
-
-  useEffect(() => {
-    // Trigger animation when the percentage changes
-    setIsAnimating(true);
-    const timer = setTimeout(() => setIsAnimating(false), 1500); // Animation duration: 1.5 seconds
-    return () => clearTimeout(timer); // Cleanup timeout on component unmount
-  }, [percentage]);
 
   // Define size-specific CSS classes for the component
   const sizeClasses = {
@@ -91,7 +80,7 @@ const ProgressDial = ({ percentage, size = 'md', className }: ProgressDialProps)
           strokeLinecap="round" // Rounded ends for the arc
           className={cn(
             progressColor, // Apply progress color
-            isAnimating ? "transition-all duration-1500 ease-out" : "" // Smooth animation
+            'transition-all duration-[1500ms] ease-out'
           )}
           strokeDasharray={strokeDasharray} // Total length of the arc
           strokeDashoffset={strokeDashoffset} // Offset to represent progress

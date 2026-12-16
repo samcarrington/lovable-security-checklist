@@ -25,9 +25,14 @@ const navLinks: NavLink[] = [
  * - Skip to main content link for accessibility
  */
 const Navigation = () => {
-  const [isOpen, setIsOpen] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
   const location = useLocation();
+  const [openPath, setOpenPath] = useState<string | null>(null);
+  const [isMobile, setIsMobile] = useState(() => window.innerWidth < 768);
+  const isOpen = openPath === location.pathname;
+
+  if (openPath !== null && !isOpen) {
+    setOpenPath(null);
+  }
 
   // Check viewport size
   useEffect(() => {
@@ -35,21 +40,15 @@ const Navigation = () => {
       setIsMobile(window.innerWidth < 768);
     };
 
-    checkMobile();
     window.addEventListener("resize", checkMobile);
     return () => window.removeEventListener("resize", checkMobile);
   }, []);
-
-  // Close menu on route change
-  useEffect(() => {
-    setIsOpen(false);
-  }, [location.pathname]);
 
   // Handle Escape key to close menu
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape" && isOpen) {
-        setIsOpen(false);
+        setOpenPath(null);
       }
     };
 
@@ -60,12 +59,12 @@ const Navigation = () => {
   }, [isOpen]);
 
   const toggleMenu = useCallback(() => {
-    setIsOpen((prev) => !prev);
-  }, []);
+    setOpenPath((prev) => prev === null ? location.pathname : null);
+  }, [location.pathname]);
 
   const handleLinkClick = useCallback(() => {
     if (isMobile) {
-      setIsOpen(false);
+      setOpenPath(null);
     }
   }, [isMobile]);
 

@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { BrowserRouter, MemoryRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Link, MemoryRouter, Routes, Route } from 'react-router-dom';
 import '@testing-library/jest-dom';
 
 // Mock the Navigation component import - will fail until implemented
@@ -104,6 +104,23 @@ describe('Navigation', () => {
   });
 
   describe('Mobile Navigation (< 768px)', () => {
+    it('keeps the menu closed when returning after an external route change', async () => {
+      const user = userEvent.setup();
+      renderWithRouter(
+        <>
+          <Navigation />
+          <Link to="/resources">Go elsewhere</Link>
+          <Link to="/">Return home</Link>
+        </>
+      );
+
+      await user.click(screen.getByRole('button', { name: 'Open menu' }));
+      await user.click(screen.getByRole('link', { name: 'Go elsewhere' }));
+      expect(screen.getByRole('button', { name: 'Open menu' })).toHaveAttribute('aria-expanded', 'false');
+      await user.click(screen.getByRole('link', { name: 'Return home' }));
+      expect(screen.getByRole('button', { name: 'Open menu' })).toHaveAttribute('aria-expanded', 'false');
+    });
+
     beforeEach(() => {
       setMockWindowWidth(375);
     });

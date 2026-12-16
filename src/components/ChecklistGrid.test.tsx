@@ -9,15 +9,15 @@ const mockSections: ChecklistSection[] = [
     title: "Test Section 1",
     description: "Description 1",
     items: [
-      { id: "item1", text: "Item 1", category: "test" },
-      { id: "item2", text: "Item 2", category: "test" },
+      { id: "item1", title: "Item 1", description: "First item" },
+      { id: "item2", title: "Item 2", description: "Second item" },
     ],
   },
   {
     id: "section2",
     title: "Test Section 2",
     description: "Description 2",
-    items: [{ id: "item3", text: "Item 3", category: "test" }],
+    items: [{ id: "item3", title: "Item 3", description: "Third item" }],
   },
 ];
 

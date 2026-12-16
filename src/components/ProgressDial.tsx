@@ -84,7 +84,7 @@ const ProgressDial = ({
           strokeLinecap="round" // Rounded ends for the arc
           className={cn(
             progressColor, // Apply progress color
-            "transition-all duration-[1500ms] ease-out",
+            "transition-all [transition-duration:1500ms] ease-out",
           )}
           strokeDasharray={strokeDasharray} // Total length of the arc
           strokeDashoffset={strokeDashoffset} // Offset to represent progress

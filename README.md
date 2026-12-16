@@ -31,7 +31,7 @@ This single-page React application provides a useful checklist covering security
 
 ## Project Structure
 
-```
+```plaintext
 ├── src/
 │   ├── components/        # React components
 │   │   ├── ui/            # shadcn/ui base components
@@ -59,8 +59,12 @@ This single-page React application provides a useful checklist covering security
 
 ### Prerequisites
 
-- Node.js 18+ (recommended: use [nvm](https://github.com/nvm-sh/nvm))
-- npm, yarn, or bun
+- Node.js 24 LTS (recommended: use [nvm](https://github.com/nvm-sh/nvm))
+- pnpm 11.28.9 (pinned in [package.json](./package.json))
+
+Use `pnpm add` to save exact versions and commit the updated lockfile.
+New releases must be at least 72 hours old, including transitive dependencies.
+TypeScript 7 provides `tsc`; `typescript-eslint` uses the TypeScript 6 API.
 
 ### Installation
 
@@ -70,46 +74,50 @@ git clone https://github.com/your-org/lovable-security-checklist.git
 cd lovable-security-checklist
 
 # Install dependencies
-npm install
+pnpm install --frozen-lockfile
 ```
 
 ### Development
 
 ```bash
 # Start development server (http://localhost:5173)
-npm run dev
+pnpm run dev
 
-# Run linting
-npm run lint
+# Run ESLint and Biome
+pnpm run lint
 
-# Fix linting issues automatically
-npm run lint:fix
+# Apply automatic lint fixes
+pnpm run lint:fix
+
+# Check or apply two-space formatting to a selected file
+pnpm run format:check src/App.tsx
+pnpm run format src/App.tsx
 ```
 
 ### Testing
 
 ```bash
 # Run tests in watch mode
-npm test
+pnpm test
 
 # Run tests once
-npm run test:run
+pnpm run test:run
 
 # Run tests with coverage report
-npm run test:coverage
+pnpm run test:coverage
 ```
 
 ### Building
 
 ```bash
 # Production build
-npm run build
+pnpm run build
 
 # Development build (with source maps)
-npm run build:dev
+pnpm run build:dev
 
 # Preview production build locally
-npm run preview
+pnpm run preview
 ```
 
 ## Configuration Files

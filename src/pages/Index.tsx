@@ -1,20 +1,20 @@
-import { useState, useEffect, useMemo, useCallback, useRef } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import ChecklistGrid from "@/components/ChecklistGrid";
+import ChecklistHeader from "@/components/ChecklistHeader";
+import ErrorState from "@/components/ErrorState";
+import Footer from "@/components/Footer";
+import GradientBackground from "@/components/GradientBackground";
+import LoadingState from "@/components/LoadingState";
+import Navigation from "@/components/Navigation";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { useToast } from "@/components/ui/use-toast";
+import { trackProgressMilestone } from "@/lib/analytics";
 import {
+  type Checklist,
   fetchChecklist,
   loadChecklistState,
   saveChecklistState,
-  Checklist,
 } from "@/services/checklistService";
-import GradientBackground from "@/components/GradientBackground";
-import { ThemeToggle } from "@/components/ThemeToggle";
-import Navigation from "@/components/Navigation";
-import LoadingState from "@/components/LoadingState";
-import ErrorState from "@/components/ErrorState";
-import ChecklistHeader from "@/components/ChecklistHeader";
-import ChecklistGrid from "@/components/ChecklistGrid";
-import Footer from "@/components/Footer";
-import { trackProgressMilestone } from "@/lib/analytics";
 
 // Progress milestones to track
 const MILESTONES = [25, 50, 75, 100];
@@ -25,7 +25,7 @@ const Index = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const { toast } = useToast();
-  
+
   // Track which milestones have been fired to avoid duplicates
   const firedMilestones = useRef<Set<number>>(new Set());
 
@@ -66,7 +66,7 @@ const Index = () => {
     checklist.sections.forEach((section) => {
       totalItems += section.items.length;
       checkedCount += section.items.filter(
-        (item) => checkedItems[item.id]
+        (item) => checkedItems[item.id],
       ).length;
     });
 
@@ -76,12 +76,15 @@ const Index = () => {
   // Track progress milestones
   useEffect(() => {
     MILESTONES.forEach((milestone) => {
-      if (totalProgress >= milestone && !firedMilestones.current.has(milestone)) {
+      if (
+        totalProgress >= milestone &&
+        !firedMilestones.current.has(milestone)
+      ) {
         firedMilestones.current.add(milestone);
         trackProgressMilestone(milestone);
       }
     });
-    
+
     // Reset milestones if progress goes back down (e.g., user clears items)
     MILESTONES.forEach((milestone) => {
       if (totalProgress < milestone && firedMilestones.current.has(milestone)) {
@@ -101,7 +104,7 @@ const Index = () => {
 
   const backgroundIntensity = Math.max(
     20,
-    Math.min(90, 30 + totalProgress * 0.4)
+    Math.min(90, 30 + totalProgress * 0.4),
   );
 
   if (isLoading) return <LoadingState />;
@@ -114,7 +117,10 @@ const Index = () => {
         <ThemeToggle />
         <Navigation />
         <main id="main-content">
-          <ChecklistHeader title={checklist.title} totalProgress={totalProgress} />
+          <ChecklistHeader
+            title={checklist.title}
+            totalProgress={totalProgress}
+          />
           <ChecklistGrid
             sections={checklist.sections}
             checkedItems={checkedItems}

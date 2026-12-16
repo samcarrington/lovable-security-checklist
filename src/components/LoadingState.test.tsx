@@ -1,5 +1,5 @@
-import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
 import LoadingState from "./LoadingState";
 
 describe("LoadingState", () => {
@@ -20,7 +20,7 @@ describe("LoadingState", () => {
     const { container } = render(<LoadingState />);
 
     const wrapper = container.querySelector(
-      ".flex.min-h-screen.items-center.justify-center"
+      ".flex.min-h-screen.items-center.justify-center",
     );
     expect(wrapper).toBeInTheDocument();
   });

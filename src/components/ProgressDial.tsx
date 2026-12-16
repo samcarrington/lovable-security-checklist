@@ -1,12 +1,11 @@
-import { useEffect, useState } from 'react';
-import { cn } from '@/lib/utils';
-import { CircleGauge } from 'lucide-react';
+import { CircleGauge } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 interface ProgressDialProps {
   /** The percentage value to display (0-100). */
   percentage: number;
   /** The size of the progress dial: 'sm', 'md', or 'lg'. Defaults to 'md'. */
-  size?: 'sm' | 'md' | 'lg';
+  size?: "sm" | "md" | "lg";
   /** Additional CSS classes to apply to the component. */
   className?: string;
 }
@@ -15,32 +14,26 @@ interface ProgressDialProps {
  * A circular progress dial component that visually represents a percentage value.
  * It includes an animated progress arc and a percentage label.
  */
-const ProgressDial = ({ percentage, size = 'md', className }: ProgressDialProps) => {
-  // State to control animation when the percentage changes
-  const [isAnimating, setIsAnimating] = useState(false);
-
+const ProgressDial = ({
+  percentage,
+  size = "md",
+  className,
+}: ProgressDialProps) => {
   // Ensure the percentage value is clamped between 0 and 100
   const safePercentage = Math.min(100, Math.max(0, percentage));
 
-  useEffect(() => {
-    // Trigger animation when the percentage changes
-    setIsAnimating(true);
-    const timer = setTimeout(() => setIsAnimating(false), 1500); // Animation duration: 1.5 seconds
-    return () => clearTimeout(timer); // Cleanup timeout on component unmount
-  }, [percentage]);
-
   // Define size-specific CSS classes for the component
   const sizeClasses = {
-    sm: 'w-24 h-24 text-xl', // Small size
-    md: 'w-32 h-32 text-2xl', // Medium size (default)
-    lg: 'w-40 h-40 text-3xl', // Large size
+    sm: "w-24 h-24 text-xl", // Small size
+    md: "w-32 h-32 text-2xl", // Medium size (default)
+    lg: "w-40 h-40 text-3xl", // Large size
   };
 
   // Determine the color of the progress arc based on the percentage value
   const getProgressColor = (progress: number) => {
-    if (progress < 33) return 'text-red-500'; // Red for low progress
-    if (progress < 66) return 'text-amber-500'; // Amber for medium progress
-    return 'text-green-500'; // Green for high progress
+    if (progress < 33) return "text-red-500"; // Red for low progress
+    if (progress < 66) return "text-amber-500"; // Amber for medium progress
+    return "text-green-500"; // Green for high progress
   };
 
   const progressColor = getProgressColor(safePercentage);
@@ -58,9 +51,9 @@ const ProgressDial = ({ percentage, size = 'md', className }: ProgressDialProps)
   return (
     <div
       className={cn(
-        'relative flex items-center justify-center', // Center the dial
+        "relative flex items-center justify-center", // Center the dial
         sizeClasses[size], // Apply size-specific classes
-        className // Apply additional custom classes
+        className, // Apply additional custom classes
       )}
       role="progressbar"
       aria-valuenow={Math.round(safePercentage)}
@@ -91,7 +84,7 @@ const ProgressDial = ({ percentage, size = 'md', className }: ProgressDialProps)
           strokeLinecap="round" // Rounded ends for the arc
           className={cn(
             progressColor, // Apply progress color
-            isAnimating ? "transition-all duration-1500 ease-out" : "" // Smooth animation
+            "transition-all duration-[1500ms] ease-out",
           )}
           strokeDasharray={strokeDasharray} // Total length of the arc
           strokeDashoffset={strokeDashoffset} // Offset to represent progress
@@ -102,12 +95,13 @@ const ProgressDial = ({ percentage, size = 'md', className }: ProgressDialProps)
       <div className="relative z-10 flex flex-col items-center justify-center gap-1">
         {/* Percentage label */}
         <span className={cn("font-bold", progressColor)}>
-          {Math.round(safePercentage)}% {/* Round the percentage to the nearest integer */}
+          {Math.round(safePercentage)}%{" "}
+          {/* Round the percentage to the nearest integer */}
         </span>
         {/* Icon representing the progress */}
         <CircleGauge
           className={progressColor} // Apply progress color
-          size={size === 'lg' ? 20 : size === 'md' ? 16 : 14} // Adjust icon size based on the dial size
+          size={size === "lg" ? 20 : size === "md" ? 16 : 14} // Adjust icon size based on the dial size
           aria-hidden="true"
         />
       </div>

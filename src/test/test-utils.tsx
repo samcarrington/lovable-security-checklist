@@ -1,8 +1,9 @@
-import React, { ReactElement } from 'react';
-import { render, RenderOptions } from '@testing-library/react';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { ThemeProvider } from 'next-themes';
-import { BrowserRouter } from 'react-router-dom';
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { type RenderOptions, render } from "@testing-library/react";
+import { ThemeProvider } from "next-themes";
+import type React from "react";
+import type { ReactElement } from "react";
+import { BrowserRouter } from "react-router-dom";
 
 // Create a fresh QueryClient for each test
 const createTestQueryClient = () =>
@@ -33,9 +34,9 @@ function AllTheProviders({ children }: AllTheProvidersProps) {
 
 const customRender = (
   ui: ReactElement,
-  options?: Omit<RenderOptions, 'wrapper'>
+  options?: Omit<RenderOptions, "wrapper">,
 ) => render(ui, { wrapper: AllTheProviders, ...options });
 
 // Re-export everything
-export * from '@testing-library/react';
+export * from "@testing-library/react";
 export { customRender as render };

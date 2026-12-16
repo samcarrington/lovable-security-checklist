@@ -1,7 +1,7 @@
-import { describe, it, expect, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+import type { ChecklistSection } from "@/services/checklistService";
 import ChecklistGrid from "./ChecklistGrid";
-import { ChecklistSection } from "@/services/checklistService";
 
 const mockSections: ChecklistSection[] = [
   {
@@ -9,15 +9,15 @@ const mockSections: ChecklistSection[] = [
     title: "Test Section 1",
     description: "Description 1",
     items: [
-      { id: "item1", text: "Item 1", category: "test" },
-      { id: "item2", text: "Item 2", category: "test" },
+      { id: "item1", title: "Item 1", description: "First item" },
+      { id: "item2", title: "Item 2", description: "Second item" },
     ],
   },
   {
     id: "section2",
     title: "Test Section 2",
     description: "Description 2",
-    items: [{ id: "item3", text: "Item 3", category: "test" }],
+    items: [{ id: "item3", title: "Item 3", description: "Third item" }],
   },
 ];
 
@@ -29,7 +29,7 @@ describe("ChecklistGrid", () => {
         sections={mockSections}
         checkedItems={{}}
         onItemToggle={mockToggle}
-      />
+      />,
     );
 
     expect(screen.getByText("Test Section 1")).toBeInTheDocument();
@@ -43,7 +43,7 @@ describe("ChecklistGrid", () => {
         sections={[]}
         checkedItems={{}}
         onItemToggle={mockToggle}
-      />
+      />,
     );
 
     const grid = container.querySelector(".grid");
@@ -59,7 +59,7 @@ describe("ChecklistGrid", () => {
         sections={mockSections}
         checkedItems={checkedItems}
         onItemToggle={mockToggle}
-      />
+      />,
     );
 
     // Verify sections are rendered (items are in labels but labels might be empty)

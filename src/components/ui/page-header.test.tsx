@@ -1,5 +1,5 @@
-import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
 import { PageHeader } from "./page-header";
 
 describe("PageHeader Component", () => {
@@ -8,9 +8,9 @@ describe("PageHeader Component", () => {
       render(
         <PageHeader>
           <span>Header content</span>
-        </PageHeader>
+        </PageHeader>,
       );
-      
+
       expect(screen.getByText("Header content")).toBeInTheDocument();
     });
 
@@ -18,9 +18,9 @@ describe("PageHeader Component", () => {
       const { container } = render(
         <PageHeader>
           <span>Content</span>
-        </PageHeader>
+        </PageHeader>,
       );
-      
+
       const header = container.querySelector("header");
       expect(header).toBeInTheDocument();
     });
@@ -29,9 +29,9 @@ describe("PageHeader Component", () => {
       const { container } = render(
         <PageHeader>
           <span>Content</span>
-        </PageHeader>
+        </PageHeader>,
       );
-      
+
       const header = container.querySelector("header");
       expect(header).toHaveClass("mb-16");
     });
@@ -40,9 +40,9 @@ describe("PageHeader Component", () => {
       const { container } = render(
         <PageHeader className="custom-class">
           <span>Content</span>
-        </PageHeader>
+        </PageHeader>,
       );
-      
+
       const header = container.querySelector("header");
       expect(header).toHaveClass("custom-class");
     });
@@ -53,9 +53,9 @@ describe("PageHeader Component", () => {
       render(
         <PageHeader>
           <PageHeader.Title>Page Title</PageHeader.Title>
-        </PageHeader>
+        </PageHeader>,
       );
-      
+
       const heading = screen.getByRole("heading", { level: 1 });
       expect(heading).toHaveTextContent("Page Title");
     });
@@ -64,9 +64,9 @@ describe("PageHeader Component", () => {
       render(
         <PageHeader>
           <PageHeader.Title>Title</PageHeader.Title>
-        </PageHeader>
+        </PageHeader>,
       );
-      
+
       const heading = screen.getByRole("heading", { level: 1 });
       expect(heading).toHaveClass("mb-2");
     });
@@ -75,9 +75,9 @@ describe("PageHeader Component", () => {
       render(
         <PageHeader>
           <PageHeader.Title>Title</PageHeader.Title>
-        </PageHeader>
+        </PageHeader>,
       );
-      
+
       const heading = screen.getByRole("heading", { level: 1 });
       expect(heading).toHaveClass("text-primary");
     });
@@ -88,9 +88,9 @@ describe("PageHeader Component", () => {
       render(
         <PageHeader>
           <PageHeader.Description>Description text here</PageHeader.Description>
-        </PageHeader>
+        </PageHeader>,
       );
-      
+
       expect(screen.getByText("Description text here")).toBeInTheDocument();
     });
 
@@ -98,9 +98,9 @@ describe("PageHeader Component", () => {
       render(
         <PageHeader>
           <PageHeader.Description>Description</PageHeader.Description>
-        </PageHeader>
+        </PageHeader>,
       );
-      
+
       const description = screen.getByText("Description");
       expect(description).toHaveClass("text-muted-foreground");
     });
@@ -109,9 +109,9 @@ describe("PageHeader Component", () => {
       render(
         <PageHeader>
           <PageHeader.Description>Description</PageHeader.Description>
-        </PageHeader>
+        </PageHeader>,
       );
-      
+
       const description = screen.getByText("Description");
       expect(description).toHaveClass("text-lg");
     });
@@ -122,9 +122,9 @@ describe("PageHeader Component", () => {
       render(
         <PageHeader>
           <PageHeader.Meta>24 resources</PageHeader.Meta>
-        </PageHeader>
+        </PageHeader>,
       );
-      
+
       expect(screen.getByText("24 resources")).toBeInTheDocument();
     });
 
@@ -132,9 +132,9 @@ describe("PageHeader Component", () => {
       render(
         <PageHeader>
           <PageHeader.Meta>Meta info</PageHeader.Meta>
-        </PageHeader>
+        </PageHeader>,
       );
-      
+
       const meta = screen.getByText("Meta info");
       expect(meta).toHaveClass("font-mono");
     });
@@ -143,9 +143,9 @@ describe("PageHeader Component", () => {
       render(
         <PageHeader>
           <PageHeader.Meta>Meta info</PageHeader.Meta>
-        </PageHeader>
+        </PageHeader>,
       );
-      
+
       const meta = screen.getByText("Meta info");
       expect(meta).toHaveClass("mb-4");
     });
@@ -160,12 +160,18 @@ describe("PageHeader Component", () => {
           <PageHeader.Description>
             Example agents, prompts, and curated links.
           </PageHeader.Description>
-        </PageHeader>
+        </PageHeader>,
       );
-      
-      expect(screen.getByRole("heading", { level: 1, name: "Security Resources" })).toBeInTheDocument();
-      expect(screen.getByText("24 resources across 5 categories")).toBeInTheDocument();
-      expect(screen.getByText("Example agents, prompts, and curated links.")).toBeInTheDocument();
+
+      expect(
+        screen.getByRole("heading", { level: 1, name: "Security Resources" }),
+      ).toBeInTheDocument();
+      expect(
+        screen.getByText("24 resources across 5 categories"),
+      ).toBeInTheDocument();
+      expect(
+        screen.getByText("Example agents, prompts, and curated links."),
+      ).toBeInTheDocument();
     });
 
     it("maintains accessibility structure", () => {
@@ -173,9 +179,9 @@ describe("PageHeader Component", () => {
         <PageHeader>
           <PageHeader.Title>Page Title</PageHeader.Title>
           <PageHeader.Description>Page description</PageHeader.Description>
-        </PageHeader>
+        </PageHeader>,
       );
-      
+
       // Header element should contain h1
       const header = container.querySelector("header");
       const h1 = header?.querySelector("h1");

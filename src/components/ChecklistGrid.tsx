@@ -1,6 +1,6 @@
 import { memo } from "react";
 import SectionCard from "@/components/SectionCard";
-import { ChecklistSection } from "@/services/checklistService";
+import type { ChecklistSection } from "@/services/checklistService";
 
 interface ChecklistGridProps {
   sections: ChecklistSection[];

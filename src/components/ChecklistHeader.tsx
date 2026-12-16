@@ -22,11 +22,11 @@ const ChecklistHeader = ({
 
     <div className="max-w-3xl">
       <p className="text-muted-foreground text-fluid-base leading-relaxed mb-4">
-        Use this list* to set areas of priority for your work once you're entering
-        human-in-the-loop territory and guiding a project toward Production and
-        release. If you are coding with LLM support and pairing, ensure you
-        educate yourself on risks and limitations. No code should reach
-        production without human review and approvals.
+        Use this list* to set areas of priority for your work once you're
+        entering human-in-the-loop territory and guiding a project toward
+        Production and release. If you are coding with LLM support and pairing,
+        ensure you educate yourself on risks and limitations. No code should
+        reach production without human review and approvals.
       </p>
       <p className="text-muted-foreground text-fluid-xs">
         *The list is not exhaustive and should not be used as the only means of

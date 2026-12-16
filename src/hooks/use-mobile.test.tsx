@@ -1,5 +1,5 @@
-import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
-import { renderHook, act } from "@testing-library/react";
+import { act, renderHook } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { useIsMobile } from "./use-mobile";
 
 describe("useIsMobile", () => {
@@ -59,9 +59,11 @@ describe("useIsMobile", () => {
       onchange: null,
       addListener: vi.fn(),
       removeListener: vi.fn(),
-      addEventListener: vi.fn((_event: string, callback: (e: MediaQueryListEvent) => void) => {
-        changeCallback = callback;
-      }),
+      addEventListener: vi.fn(
+        (_event: string, callback: (e: MediaQueryListEvent) => void) => {
+          changeCallback = callback;
+        },
+      ),
       removeEventListener: vi.fn(),
       dispatchEvent: vi.fn(),
     }));

@@ -1,5 +1,5 @@
-import { trackExternalLinkClick } from "@/lib/analytics";
 import { ExternalLink } from "@/components/ui/link";
+import { trackExternalLinkClick } from "@/lib/analytics";
 
 // GitHub icon from Simple Icons (https://simpleicons.org/?q=github)
 // Used instead of deprecated lucide Github icon
@@ -36,7 +36,7 @@ const Footer = () => (
           trackExternalLinkClick(
             "https://github.com/samcarrington/lovable-security-checklist",
             "View on GitHub",
-            "footer"
+            "footer",
           )
         }
       >

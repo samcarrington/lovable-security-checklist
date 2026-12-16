@@ -1,28 +1,37 @@
-import React, { useState, useEffect, useRef, memo, useCallback, lazy, Suspense } from 'react';
-import { ChecklistSection } from '@/services/checklistService';
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
-import { Checkbox } from '@/components/ui/checkbox';
-import { Label } from '@/components/ui/label';
-import { Progress } from '@/components/ui/progress';
-import { Button } from '@/components/ui/button';
-import { Info, ExternalLink } from 'lucide-react';
+import { ExternalLink, Info } from "lucide-react";
+import React, {
+  lazy,
+  memo,
+  Suspense,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Checkbox } from "@/components/ui/checkbox";
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogHeader,
   DialogTitle,
-  DialogDescription,
-} from '@/components/ui/dialog';
-import { 
-  trackCheckboxToggle, 
-  trackSectionComplete, 
+} from "@/components/ui/dialog";
+import { Label } from "@/components/ui/label";
+import { Progress } from "@/components/ui/progress";
+import {
+  pushEvent,
+  trackCheckboxToggle,
   trackClearAll,
-  trackExternalLinkClick 
-} from '@/lib/analytics';
-import { isValidExternalUrl } from '@/lib/urlValidation';
+  trackExternalLinkClick,
+  trackSectionComplete,
+} from "@/lib/analytics";
+import { isValidExternalUrl } from "@/lib/urlValidation";
+import type { ChecklistSection } from "@/services/checklistService";
 
 // Lazy load react-confetti to reduce initial bundle size
-const ReactConfetti = lazy(() => import('react-confetti'));
+const ReactConfetti = lazy(() => import("react-confetti"));
 
 interface SectionCardProps {
   section: ChecklistSection;
@@ -30,7 +39,11 @@ interface SectionCardProps {
   onItemToggle: (itemId: string, checked: boolean) => void;
 }
 
-const SectionCard = memo(function SectionCard({ section, checkedItems, onItemToggle }: SectionCardProps) {
+const SectionCard = memo(function SectionCard({
+  section,
+  checkedItems,
+  onItemToggle,
+}: SectionCardProps) {
   const [progress, setProgress] = useState(0);
   const [isAnimating, setIsAnimating] = useState(false);
   const [showConfetti, setShowConfetti] = useState(false);
@@ -42,10 +55,10 @@ const SectionCard = memo(function SectionCard({ section, checkedItems, onItemTog
     externalLink?: string;
     link?: string;
   }>(null);
-  
+
   // Track if we've already fired section_complete for this completion
   const sectionCompleteFired = useRef(false);
-  
+
   // Timer refs for proper cleanup
   const confettiTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const animationTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -61,7 +74,7 @@ const SectionCard = memo(function SectionCard({ section, checkedItems, onItemTog
       if (element) {
         setDimensions({
           width: element.offsetWidth,
-          height: element.offsetHeight
+          height: element.offsetHeight,
         });
       }
     };
@@ -79,15 +92,18 @@ const SectionCard = memo(function SectionCard({ section, checkedItems, onItemTog
 
   // Progress and confetti effect with proper timer cleanup
   useEffect(() => {
-    const checkedCount = section.items.filter(item => checkedItems[item.id]).length;
-    const newProgress = section.items.length > 0 
-      ? (checkedCount / section.items.length) * 100 
-      : 0;
-    
+    const checkedCount = section.items.filter(
+      (item) => checkedItems[item.id],
+    ).length;
+    const newProgress =
+      section.items.length > 0
+        ? (checkedCount / section.items.length) * 100
+        : 0;
+
     if (newProgress !== progress) {
       setIsAnimating(true);
       setProgress(newProgress);
-      
+
       // Track section completion - only fire once per completion
       if (newProgress === 100 && !sectionCompleteFired.current) {
         // Clear existing confetti timer only when setting a new one
@@ -95,13 +111,16 @@ const SectionCard = memo(function SectionCard({ section, checkedItems, onItemTog
           clearTimeout(confettiTimerRef.current);
           confettiTimerRef.current = null;
         }
-        
+
         setShowConfetti(true);
         sectionCompleteFired.current = true;
         trackSectionComplete(section.id, section.title, section.items.length);
-        confettiTimerRef.current = setTimeout(() => setShowConfetti(false), 5000);
+        confettiTimerRef.current = setTimeout(
+          () => setShowConfetti(false),
+          5000,
+        );
       }
-      
+
       // Reset the flag if we're no longer complete
       if (newProgress < 100) {
         sectionCompleteFired.current = false;
@@ -114,7 +133,7 @@ const SectionCard = memo(function SectionCard({ section, checkedItems, onItemTog
       }
       animationTimerRef.current = setTimeout(() => setIsAnimating(false), 1000);
     }
-    
+
     // Cleanup function always runs on unmount
     return () => {
       if (confettiTimerRef.current) {
@@ -127,24 +146,55 @@ const SectionCard = memo(function SectionCard({ section, checkedItems, onItemTog
   }, [checkedItems, section.items, section.id, section.title, progress]);
 
   // Memoized event handlers with useCallback
-  const handleCheckboxChange = useCallback((item: { id: string; title: string }, checked: boolean) => {
-    onItemToggle(item.id, checked);
-    trackCheckboxToggle(item.id, section.id, section.title, item.title, checked);
-  }, [onItemToggle, section.id, section.title]);
+  const handleCheckboxChange = useCallback(
+    (item: { id: string; title: string }, checked: boolean) => {
+      onItemToggle(item.id, checked);
+      trackCheckboxToggle(
+        item.id,
+        section.id,
+        section.title,
+        item.title,
+        checked,
+      );
+    },
+    [onItemToggle, section.id, section.title],
+  );
 
   const handleClearSection = useCallback(() => {
     const itemsToUncheck = section.items
-      .filter(item => checkedItems[item.id])
-      .map(item => item.id);
-      
+      .filter((item) => checkedItems[item.id])
+      .map((item) => item.id);
+
     if (itemsToUncheck.length > 0) {
       // Log only in development
       if (import.meta.env.DEV) {
-        console.log(`Unchecking ${itemsToUncheck.length} items:`, itemsToUncheck);
+        console.log(
+          `Unchecking ${itemsToUncheck.length} items:`,
+          itemsToUncheck,
+        );
       }
       // Track clear all event before unchecking
       trackClearAll(section.id, section.title);
-      itemsToUncheck.forEach(id => onItemToggle(id, false));
+      itemsToUncheck.forEach((id) => {
+        onItemToggle(id, false);
+      });
+    }
+  }, [section.items, section.id, section.title, checkedItems, onItemToggle]);
+
+  const handleCheckSection = useCallback(() => {
+    const itemsToCheck = section.items
+      .filter((item) => !checkedItems[item.id])
+      .map((item) => item.id);
+
+    if (itemsToCheck.length > 0) {
+      pushEvent("check_all", {
+        section_id: section.id,
+        section_title: section.title,
+        item_count: itemsToCheck.length,
+      });
+      itemsToCheck.forEach((id) => {
+        onItemToggle(id, true);
+      });
     }
   }, [section.items, section.id, section.title, checkedItems, onItemToggle]);
 
@@ -158,28 +208,29 @@ const SectionCard = memo(function SectionCard({ section, checkedItems, onItemTog
 
   const extractDomain = useCallback((url: string) => {
     try {
-      const domain = new URL(url).hostname.replace('www.', '');
+      const domain = new URL(url).hostname.replace("www.", "");
       return domain;
     } catch {
-      return '';
+      return "";
     }
   }, []);
 
-  const handleExternalLinkClick = useCallback((link: string) => {
-    trackExternalLinkClick(
-      link,
-      `Learn more [${extractDomain(link)}]`,
-      'checklist_item'
-    );
-  }, [extractDomain]);
+  const handleExternalLinkClick = useCallback(
+    (link: string) => {
+      trackExternalLinkClick(
+        link,
+        `Learn more [${extractDomain(link)}]`,
+        "checklist_item",
+      );
+    },
+    [extractDomain],
+  );
 
   return (
-    <Card 
+    <Card
       ref={cardRef}
-      className={`hover:border-primary/50 transition-all duration-300 relative overflow-hidden border-2 ${
-        isFullyComplete 
-        ? 'border-amber-400' 
-        : 'border-transparent'
+      className={`transition-colors duration-300 relative overflow-hidden border-2 ${
+        isFullyComplete ? "border-amber-400" : "border-transparent"
       }`}
     >
       {showConfetti && dimensions.width > 0 && dimensions.height > 0 && (
@@ -195,11 +246,13 @@ const SectionCard = memo(function SectionCard({ section, checkedItems, onItemTog
           </Suspense>
         </div>
       )}
-      
+
       <CardHeader className="pb-2">
         <div className="flex flex-col gap-2">
           <div className="flex justify-between items-start">
-            <CardTitle className={`text-xl font-semibold pt-1 ${isFullyComplete ? 'text-amber-600 dark:text-amber-400' : 'text-foreground'}`}>
+            <CardTitle
+              className={`text-xl font-semibold pt-1 ${isFullyComplete ? "text-amber-600 dark:text-amber-400" : "text-foreground"}`}
+            >
               {section.title}
             </CardTitle>
             <div className="flex items-start gap-4">
@@ -207,26 +260,36 @@ const SectionCard = memo(function SectionCard({ section, checkedItems, onItemTog
                 variant="ghost"
                 size="sm"
                 type="button"
+                className="text-sm text-muted-foreground hover:text-primary"
+                onClick={handleCheckSection}
+                disabled={isFullyComplete}
+              >
+                Check all
+              </Button>
+              <Button
+                variant="ghost"
+                size="sm"
+                type="button"
                 className="text-sm text-muted-foreground hover:text-destructive"
                 onClick={handleClearSection}
+                disabled={section.items.every((item) => !checkedItems[item.id])}
               >
                 Clear all
               </Button>
               <span className="text-sm font-medium text-muted-foreground py-2">
-                {section.items.filter(item => checkedItems[item.id]).length}/{section.items.length}
+                {section.items.filter((item) => checkedItems[item.id]).length}/
+                {section.items.length}
               </span>
             </div>
           </div>
-          <p className="text-sm text-muted-foreground">
-            {section.description}
-          </p>
-          <Progress 
-            value={progress} 
-            className={`h-2 ${isAnimating ? 'animate-progress-fill' : ''} ${isFullyComplete ? 'bg-amber-100 dark:bg-amber-950' : ''}`}
+          <p className="text-sm text-muted-foreground">{section.description}</p>
+          <Progress
+            value={progress}
+            className={`h-2 ${isAnimating ? "animate-progress-fill" : ""} ${isFullyComplete ? "bg-amber-100 dark:bg-amber-950" : ""}`}
           />
         </div>
       </CardHeader>
-      
+
       <CardContent className="pt-4">
         <ul className="space-y-3">
           {section.items.map((item) => (
@@ -242,7 +305,7 @@ const SectionCard = memo(function SectionCard({ section, checkedItems, onItemTog
               />
               <Label
                 htmlFor={item.id}
-                className={`text-sm leading-tight cursor-pointer flex-grow pt-1 ${checkedItems[item.id] ? 'text-muted-foreground' : ''}`}
+                className={`text-sm leading-tight cursor-pointer flex-grow pt-1 ${checkedItems[item.id] ? "text-muted-foreground" : ""}`}
               >
                 {item.title}
               </Label>
@@ -272,7 +335,7 @@ const SectionCard = memo(function SectionCard({ section, checkedItems, onItemTog
                 </DialogDescription>
               )}
             </DialogHeader>
-            
+
             {selectedItem?.link && isValidExternalUrl(selectedItem.link) && (
               <div className="mt-4 flex items-center">
                 <a

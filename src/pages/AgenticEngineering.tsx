@@ -1,17 +1,17 @@
-import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
-import type { ResourcePage } from "@/types/resources";
-import { fetchAgenticEngineeringResources } from "@/services/resourcesService";
-import GradientBackground from "@/components/GradientBackground";
-import Navigation from "@/components/Navigation";
-import { ThemeToggle } from "@/components/ThemeToggle";
-import LoadingState from "@/components/LoadingState";
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import ErrorState from "@/components/ErrorState";
-import ResourceCategoryCard from "@/components/ResourceCategoryCard";
 import Footer from "@/components/Footer";
+import GradientBackground from "@/components/GradientBackground";
+import LoadingState from "@/components/LoadingState";
+import Navigation from "@/components/Navigation";
+import ResourceCategoryCard from "@/components/ResourceCategoryCard";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { PageHeader } from "@/components/ui/page-header";
 import { SectionHeading } from "@/components/ui/typography";
+import { fetchAgenticEngineeringResources } from "@/services/resourcesService";
+import type { ResourcePage } from "@/types/resources";
 
 /**
  * Agentic Engineering resources page.
@@ -49,12 +49,12 @@ const AgenticEngineering = () => {
 
   const totalLinks = resources.categories.reduce(
     (sum, cat) => sum + cat.links.length,
-    0
+    0,
   );
 
   return (
     <GradientBackground intensity={50} brightness={89}>
-        <div className="container pt-16 md:pt-8 pb-8 px-4 mx-auto max-w-5xl">
+      <div className="container pt-16 md:pt-8 pb-8 px-4 mx-auto max-w-5xl">
         <ThemeToggle />
         <Navigation />
 
@@ -72,7 +72,8 @@ const AgenticEngineering = () => {
           <PageHeader>
             <PageHeader.Title>{resources.title}</PageHeader.Title>
             <PageHeader.Meta>
-              {totalLinks} resources across {resources.categories.length} categories
+              {totalLinks} resources across {resources.categories.length}{" "}
+              categories
             </PageHeader.Meta>
             <PageHeader.Description className="max-w-3xl">
               {resources.description}
@@ -86,24 +87,29 @@ const AgenticEngineering = () => {
             </SectionHeading>
             <div className="prose prose-sm dark:prose-invert max-w-none text-muted-foreground">
               <p className="mb-4">
-                <strong className="text-foreground">Agentic Engineering</strong> is the practice of 
-                building software with AI assistants as collaborative partners rather than simple 
-                autocomplete tools. It&apos;s about moving from ad-hoc "vibe coding" to systematic, 
+                <strong className="text-foreground">Agentic Engineering</strong>{" "}
+                is the practice of building software with AI assistants as
+                collaborative partners rather than simple autocomplete tools.
+                It&apos;s about moving from ad-hoc "vibe coding" to systematic,
                 repeatable workflows.
               </p>
-              <p className="mb-4">
-                Key principles include:
-              </p>
+              <p className="mb-4">Key principles include:</p>
               <ul className="list-disc list-inside space-y-2 mb-4">
-                <li>Defining clear agent personas with specific capabilities</li>
-                <li>Creating reusable prompts and templates for common tasks</li>
+                <li>
+                  Defining clear agent personas with specific capabilities
+                </li>
+                <li>
+                  Creating reusable prompts and templates for common tasks
+                </li>
                 <li>Building verification loops into AI-assisted workflows</li>
-                <li>Maintaining human oversight on security-critical decisions</li>
+                <li>
+                  Maintaining human oversight on security-critical decisions
+                </li>
                 <li>Documenting AI interactions for auditability</li>
               </ul>
               <p>
-                The resources below will help you transition from exploratory AI coding to 
-                production-grade agentic engineering practices.
+                The resources below will help you transition from exploratory AI
+                coding to production-grade agentic engineering practices.
               </p>
             </div>
           </section>

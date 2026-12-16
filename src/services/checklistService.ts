@@ -1,24 +1,23 @@
-import { z } from 'zod';
-import debounce from 'lodash.debounce';
-import { isValidExternalUrl } from '@/lib/urlValidation';
+import debounce from "lodash.debounce";
+import { z } from "zod";
+import { isValidExternalUrl } from "@/lib/urlValidation";
 
 /**
  * Custom Zod refinement for secure URL validation
  * Uses isValidExternalUrl to ensure only http/https protocols are allowed
  * This prevents XSS attacks via javascript:, data:, or other dangerous schemes
  */
-const safeUrlSchema = z.string().refine(
-  (url) => isValidExternalUrl(url),
-  { message: 'URL must use http or https protocol' }
-);
+const safeUrlSchema = z.string().refine((url) => isValidExternalUrl(url), {
+  message: "URL must use http or https protocol",
+});
 
 /**
  * Zod schema for checklist item validation
  * Note: URLs are validated with safeUrlSchema to enforce http/https only
  */
 const ChecklistItemSchema = z.object({
-  id: z.string().min(1, 'Item ID is required'),
-  title: z.string().min(1, 'Item title is required'),
+  id: z.string().min(1, "Item ID is required"),
+  title: z.string().min(1, "Item title is required"),
   description: z.string(),
   summary: z.string().optional(),
   externalLink: safeUrlSchema.optional(),
@@ -29,18 +28,22 @@ const ChecklistItemSchema = z.object({
  * Zod schema for checklist section validation
  */
 const ChecklistSectionSchema = z.object({
-  id: z.string().min(1, 'Section ID is required'),
-  title: z.string().min(1, 'Section title is required'),
+  id: z.string().min(1, "Section ID is required"),
+  title: z.string().min(1, "Section title is required"),
   description: z.string(),
-  items: z.array(ChecklistItemSchema).min(1, 'Section must have at least one item'),
+  items: z
+    .array(ChecklistItemSchema)
+    .min(1, "Section must have at least one item"),
 });
 
 /**
  * Zod schema for the complete checklist validation
  */
 const ChecklistSchema = z.object({
-  title: z.string().min(1, 'Checklist title is required'),
-  sections: z.array(ChecklistSectionSchema).min(1, 'Checklist must have at least one section'),
+  title: z.string().min(1, "Checklist title is required"),
+  sections: z
+    .array(ChecklistSectionSchema)
+    .min(1, "Checklist must have at least one section"),
 });
 
 // Infer TypeScript types from Zod schemas
@@ -54,20 +57,23 @@ const STORAGE_KEY = "vibe-checklist-state";
  * Internal debounced write function for localStorage
  * Debounced to 500ms to prevent excessive writes during rapid checkbox toggling
  */
-const debouncedLocalStorageWrite = debounce((state: Record<string, boolean>) => {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-  } catch (error) {
-    // Log errors in development only
-    if (import.meta.env.DEV) {
-      console.error('Error saving checklist state:', error);
+const debouncedLocalStorageWrite = debounce(
+  (state: Record<string, boolean>) => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (error) {
+      // Log errors in development only
+      if (import.meta.env.DEV) {
+        console.error("Error saving checklist state:", error);
+      }
     }
-  }
-}, 500);
+  },
+  500,
+);
 
 // Flush pending writes on page unload to prevent data loss
-if (typeof window !== 'undefined') {
-  window.addEventListener('beforeunload', () => {
+if (typeof window !== "undefined") {
+  window.addEventListener("beforeunload", () => {
     debouncedLocalStorageWrite.flush();
   });
 }
@@ -78,21 +84,21 @@ if (typeof window !== 'undefined') {
  */
 export async function fetchChecklist(): Promise<Checklist> {
   try {
-    const response = await fetch('/checklist-data.json');
+    const response = await fetch("/checklist-data.json");
     if (!response.ok) {
-      throw new Error('Failed to load checklist data');
+      throw new Error("Failed to load checklist data");
     }
-    
+
     const data = await response.json();
-    
+
     // Validate and parse the data - throws ZodError if invalid
     const validatedData = ChecklistSchema.parse(data);
-    
+
     return validatedData;
   } catch (error) {
     // Log errors in development only
     if (import.meta.env.DEV) {
-      console.error('Error loading checklist:', error);
+      console.error("Error loading checklist:", error);
     }
     throw error;
   }
@@ -102,7 +108,9 @@ export async function fetchChecklist(): Promise<Checklist> {
  * Save checklist state to localStorage (debounced)
  * @param checkedItems - Record of item IDs to their checked state
  */
-export function saveChecklistState(checkedItems: Record<string, boolean>): void {
+export function saveChecklistState(
+  checkedItems: Record<string, boolean>,
+): void {
   debouncedLocalStorageWrite(checkedItems);
 }
 

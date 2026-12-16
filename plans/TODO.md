@@ -20,6 +20,7 @@ How to use:
 | C1-01 | Quality   | Code review remediation         | `./archive/code-review-remediation-plan-2026-01.md` | 259 tests, 93% coverage               | High     | AI    | Done        | PR #12 merged, 259 tests, archived  |
 | E1-01 | Resources | Security examples and resources | `./security-examples-and-resources-plan.md`         | Examples + pages + nav + tests        | High     | AI    | In progress | Phase 1-6 complete, Phase 7 pending |
 | D1-01 | Design    | Design system overhaul          | `./design-system-overhaul-plan.md`                  | OKLCH tokens, brutalist styling, tests pass | High | AI | In progress | PR #16 open, visual QA pending |
+| R1-01 | Remediation | Security/correctness/performance hardening | `./security-correctness-performance-remediation-2026-06.md` | CSP, consent, route analytics, schema validation, modal a11y, tests/build | High | AI | Done | Completed 2026-06-11; lint/tests/build pass |
 
 ### Archived Plans
 
@@ -43,3 +44,5 @@ All completed plans have been moved to `./archive/`:
 - 2026-01-16: Archived all completed plans, cleaned up TODO structure
 - 2026-01-17: Added E1-01 - Security examples and resources plan (Phases 1-6 complete)
 - 2026-01-17: Updated D1-01 - Design system overhaul PR #16 created, pending visual QA
+- 2026-06-11: Added R1-01 - security/correctness/performance hardening plan from app/plans review
+- 2026-06-11: Completed R1-01 - CSP/consent/data validation/modal a11y/performance/UX remediation

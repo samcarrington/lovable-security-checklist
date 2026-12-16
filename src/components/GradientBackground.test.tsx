@@ -1,5 +1,5 @@
-import { describe, it, expect } from "vitest";
 import { render } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
 import GradientBackground from "./GradientBackground";
 
 describe("GradientBackground", () => {
@@ -7,7 +7,7 @@ describe("GradientBackground", () => {
     const { getByText } = render(
       <GradientBackground>
         <div>Test Content</div>
-      </GradientBackground>
+      </GradientBackground>,
     );
 
     expect(getByText("Test Content")).toBeInTheDocument();
@@ -17,7 +17,7 @@ describe("GradientBackground", () => {
     const { container } = render(
       <GradientBackground>
         <div>Test</div>
-      </GradientBackground>
+      </GradientBackground>,
     );
 
     // New brutalist styling uses solid bg-background instead of gradients
@@ -28,11 +28,13 @@ describe("GradientBackground", () => {
     const { container } = render(
       <GradientBackground intensity={75}>
         <div>Test</div>
-      </GradientBackground>
+      </GradientBackground>,
     );
 
     // Subtle texture layer is now pointer-events-none for minimal interference
-    const textureLayer = container.querySelector(".fixed.inset-0.pointer-events-none");
+    const textureLayer = container.querySelector(
+      ".fixed.inset-0.pointer-events-none",
+    );
     expect(textureLayer).toBeInTheDocument();
   });
 
@@ -41,7 +43,7 @@ describe("GradientBackground", () => {
     const { container } = render(
       <GradientBackground intensity={75}>
         <div>Test</div>
-      </GradientBackground>
+      </GradientBackground>,
     );
 
     // Component should still render successfully
@@ -53,7 +55,7 @@ describe("GradientBackground", () => {
     const { container } = render(
       <GradientBackground brightness={80}>
         <div>Test</div>
-      </GradientBackground>
+      </GradientBackground>,
     );
 
     // Component should still render successfully
@@ -64,7 +66,7 @@ describe("GradientBackground", () => {
     const { container } = render(
       <GradientBackground intensity={150} brightness={-10}>
         <div>Test</div>
-      </GradientBackground>
+      </GradientBackground>,
     );
 
     // Should render without errors despite extreme values
@@ -75,7 +77,7 @@ describe("GradientBackground", () => {
     const { container } = render(
       <GradientBackground className="custom-class">
         <div>Test</div>
-      </GradientBackground>
+      </GradientBackground>,
     );
 
     expect(container.firstChild).toHaveClass("custom-class");
@@ -85,7 +87,7 @@ describe("GradientBackground", () => {
     const { container } = render(
       <GradientBackground>
         <div>Test</div>
-      </GradientBackground>
+      </GradientBackground>,
     );
 
     expect(container.firstChild).toHaveClass("min-h-screen");
@@ -95,7 +97,7 @@ describe("GradientBackground", () => {
     const { container } = render(
       <GradientBackground>
         <div>Test</div>
-      </GradientBackground>
+      </GradientBackground>,
     );
 
     const contentLayer = container.querySelector(".relative.z-10");

@@ -1,14 +1,14 @@
-import { describe, it, expect } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { ThemeToggle } from "./ThemeToggle";
 import { ThemeProvider } from "next-themes";
+import { describe, expect, it } from "vitest";
+import { ThemeToggle } from "./ThemeToggle";
 
 const renderWithThemeProvider = (component: React.ReactElement) => {
   return render(
     <ThemeProvider attribute="class" defaultTheme="light">
       {component}
-    </ThemeProvider>
+    </ThemeProvider>,
   );
 };
 

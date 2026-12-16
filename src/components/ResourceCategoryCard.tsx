@@ -1,8 +1,8 @@
+import { ChevronDown, ChevronUp, ExternalLink } from "lucide-react";
 import { useState } from "react";
-import { ExternalLink, ChevronDown, ChevronUp } from "lucide-react";
-import type { ResourceCategory } from "@/types/resources";
-import { cn } from "@/lib/utils";
 import { trackExternalLinkClick } from "@/lib/analytics";
+import { cn } from "@/lib/utils";
+import type { ResourceCategory } from "@/types/resources";
 
 interface ResourceCategoryCardProps {
   category: ResourceCategory;
@@ -38,7 +38,7 @@ const ResourceCategoryCard = ({
           "w-full flex items-center justify-between p-4 min-h-[44px]",
           "text-left hover:bg-accent/50 transition-colors",
           "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
-          "md:cursor-default md:hover:bg-transparent"
+          "md:cursor-default md:hover:bg-transparent",
         )}
         aria-expanded={isExpanded}
         aria-controls={`category-${category.id}`}
@@ -73,7 +73,7 @@ const ResourceCategoryCard = ({
           "transition-all duration-200 ease-out overflow-hidden",
           isExpanded
             ? "max-h-[2000px] opacity-100"
-            : "max-h-0 opacity-0 md:max-h-none md:opacity-100"
+            : "max-h-0 opacity-0 md:max-h-none md:opacity-100",
         )}
       >
         <ul className="divide-y divide-border">
@@ -86,7 +86,7 @@ const ResourceCategoryCard = ({
                 onClick={() => handleLinkClick(link.url, link.title)}
                 className={cn(
                   "block p-4 hover:bg-accent/50 transition-colors",
-                  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
+                  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
                 )}
               >
                 <div className="flex items-start justify-between gap-4">

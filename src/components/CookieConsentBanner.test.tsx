@@ -1,23 +1,23 @@
-import { describe, test, expect, vi, beforeEach } from 'vitest';
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
-import { CookieConsentBanner } from './CookieConsentBanner';
-import * as analytics from '@/lib/analytics';
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { beforeEach, describe, expect, test, vi } from "vitest";
+import * as analytics from "@/lib/analytics";
+import { CookieConsentBanner } from "./CookieConsentBanner";
 
 // Mock the analytics module
-vi.mock('@/lib/analytics', () => ({
+vi.mock("@/lib/analytics", () => ({
   updateConsent: vi.fn(),
   ConsentState: {
-    GRANTED: 'granted',
-    DENIED: 'denied',
+    GRANTED: "granted",
+    DENIED: "denied",
   },
   getConsentState: vi.fn(),
 }));
 
 // Mock react-cookie-consent
-vi.mock('react-cookie-consent', () => ({
-  default: ({ 
-    onAccept, 
-    onDecline, 
+vi.mock("react-cookie-consent", () => ({
+  default: ({
+    onAccept,
+    onDecline,
     children,
     buttonText,
     declineButtonText,
@@ -40,83 +40,91 @@ vi.mock('react-cookie-consent', () => ({
   ),
 }));
 
-describe('CookieConsentBanner', () => {
+describe("CookieConsentBanner", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     // Default: no consent state set yet
     vi.mocked(analytics.getConsentState).mockReturnValue(null);
   });
 
-  test('renders the cookie consent banner', () => {
+  test("renders the cookie consent banner", () => {
     render(<CookieConsentBanner />);
-    
-    expect(screen.getByTestId('cookie-consent-banner')).toBeInTheDocument();
+
+    expect(screen.getByTestId("cookie-consent-banner")).toBeInTheDocument();
   });
 
-  test('displays consent message text', () => {
+  test("displays consent message text", () => {
     render(<CookieConsentBanner />);
-    
-    expect(screen.getByTestId('cookie-consent-content')).toHaveTextContent(
-      /cookies/i
+
+    expect(screen.getByTestId("cookie-consent-content")).toHaveTextContent(
+      /cookies/i,
     );
   });
 
-  test('displays Accept and Decline buttons', () => {
+  test("displays Accept and Decline buttons", () => {
     render(<CookieConsentBanner />);
-    
-    expect(screen.getByTestId('accept-button')).toBeInTheDocument();
-    expect(screen.getByTestId('decline-button')).toBeInTheDocument();
+
+    expect(screen.getByTestId("accept-button")).toBeInTheDocument();
+    expect(screen.getByTestId("decline-button")).toBeInTheDocument();
   });
 
-  test('calls updateConsent with GRANTED when Accept is clicked', async () => {
+  test("calls updateConsent with GRANTED when Accept is clicked", async () => {
     render(<CookieConsentBanner />);
-    
-    fireEvent.click(screen.getByTestId('accept-button'));
-    
+
+    fireEvent.click(screen.getByTestId("accept-button"));
+
     await waitFor(() => {
       expect(analytics.updateConsent).toHaveBeenCalledWith(
-        analytics.ConsentState.GRANTED
+        analytics.ConsentState.GRANTED,
       );
     });
   });
 
-  test('calls updateConsent with DENIED when Decline is clicked', async () => {
+  test("calls updateConsent with DENIED when Decline is clicked", async () => {
     render(<CookieConsentBanner />);
-    
-    fireEvent.click(screen.getByTestId('decline-button'));
-    
+
+    fireEvent.click(screen.getByTestId("decline-button"));
+
     await waitFor(() => {
       expect(analytics.updateConsent).toHaveBeenCalledWith(
-        analytics.ConsentState.DENIED
+        analytics.ConsentState.DENIED,
       );
     });
   });
 
-  test('does not render when consent has already been granted', () => {
-    vi.mocked(analytics.getConsentState).mockReturnValue(analytics.ConsentState.GRANTED);
-    
+  test("does not render when consent has already been granted", () => {
+    vi.mocked(analytics.getConsentState).mockReturnValue(
+      analytics.ConsentState.GRANTED,
+    );
+
     render(<CookieConsentBanner />);
-    
-    expect(screen.queryByTestId('cookie-consent-banner')).not.toBeInTheDocument();
+
+    expect(
+      screen.queryByTestId("cookie-consent-banner"),
+    ).not.toBeInTheDocument();
   });
 
-  test('does not render when consent has already been denied', () => {
-    vi.mocked(analytics.getConsentState).mockReturnValue(analytics.ConsentState.DENIED);
-    
+  test("does not render when consent has already been denied", () => {
+    vi.mocked(analytics.getConsentState).mockReturnValue(
+      analytics.ConsentState.DENIED,
+    );
+
     render(<CookieConsentBanner />);
-    
-    expect(screen.queryByTestId('cookie-consent-banner')).not.toBeInTheDocument();
+
+    expect(
+      screen.queryByTestId("cookie-consent-banner"),
+    ).not.toBeInTheDocument();
   });
 
-  test('Accept button has correct text', () => {
+  test("Accept button has correct text", () => {
     render(<CookieConsentBanner />);
-    
-    expect(screen.getByTestId('accept-button')).toHaveTextContent('Accept');
+
+    expect(screen.getByTestId("accept-button")).toHaveTextContent("Accept");
   });
 
-  test('Decline button has correct text', () => {
+  test("Decline button has correct text", () => {
     render(<CookieConsentBanner />);
-    
-    expect(screen.getByTestId('decline-button')).toHaveTextContent('Decline');
+
+    expect(screen.getByTestId("decline-button")).toHaveTextContent("Decline");
   });
 });

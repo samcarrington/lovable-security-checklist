@@ -1,9 +1,9 @@
 /**
  * Analytics utility module for GTM/GA4 integration
- * 
+ *
  * Provides consent management and event tracking for the Security Checklist app.
  * Events are pushed to the GTM data layer for processing by GA4.
- * 
+ *
  * Events captured before consent is granted are queued and flushed once consent is given.
  */
 
@@ -19,21 +19,40 @@ declare global {
  * Consent state enum for GTM Consent Mode v2
  */
 export enum ConsentState {
-  GRANTED = 'granted',
-  DENIED = 'denied',
+  GRANTED = "granted",
+  DENIED = "denied",
 }
 
 /** localStorage key for persisting consent state */
-export const CONSENT_STORAGE_KEY = 'consent_state';
+export const CONSENT_STORAGE_KEY = "consent_state";
 
 /** Maximum number of events to queue before consent (FIFO eviction) */
 export const MAX_QUEUE_SIZE = 100;
+
+const VALID_CONSENT_STATES = new Set<string>([
+  ConsentState.GRANTED,
+  ConsentState.DENIED,
+]);
 
 /** Queue for events captured before consent is granted */
 let eventQueue: Array<Record<string, unknown>> = [];
 
 /** Track whether consent has been granted this session */
 let consentGranted = false;
+
+function readStoredConsent(): ConsentState | null {
+  try {
+    const value = localStorage.getItem(CONSENT_STORAGE_KEY);
+    return value && VALID_CONSENT_STATES.has(value)
+      ? (value as ConsentState)
+      : null;
+  } catch (error) {
+    if (import.meta.env.DEV) {
+      console.warn("[Analytics] Failed to read consent state:", error);
+    }
+    return null;
+  }
+}
 
 /**
  * Update GTM consent state and persist to localStorage
@@ -42,8 +61,8 @@ let consentGranted = false;
  */
 export function updateConsent(state: ConsentState): void {
   // Update GTM consent if gtag is available
-  if (typeof window.gtag === 'function') {
-    window.gtag('consent', 'update', {
+  if (typeof window.gtag === "function") {
+    window.gtag("consent", "update", {
       analytics_storage: state,
     });
   }
@@ -54,7 +73,7 @@ export function updateConsent(state: ConsentState): void {
   } catch (error) {
     // Handle localStorage errors gracefully (e.g., quota exceeded, private browsing)
     if (import.meta.env.DEV) {
-      console.warn('[Analytics] Failed to persist consent state:', error);
+      console.warn("[Analytics] Failed to persist consent state:", error);
     }
   }
 
@@ -67,7 +86,7 @@ export function updateConsent(state: ConsentState): void {
   }
 
   if (import.meta.env.DEV) {
-    console.log('[Analytics] Consent updated:', state);
+    console.log("[Analytics] Consent updated:", state);
   }
 }
 
@@ -88,7 +107,7 @@ function flushEventQueue(): void {
   eventQueue.forEach((eventData) => {
     window.dataLayer.push(eventData);
     if (import.meta.env.DEV) {
-      console.log('[Analytics] Flushed event:', eventData);
+      console.log("[Analytics] Flushed event:", eventData);
     }
   });
 
@@ -101,13 +120,13 @@ function flushEventQueue(): void {
  * Should be called early in the app lifecycle
  */
 export function restoreConsent(): void {
-  const savedConsent = localStorage.getItem(CONSENT_STORAGE_KEY) as ConsentState | null;
+  const savedConsent = readStoredConsent();
 
   if (savedConsent) {
     updateConsent(savedConsent);
 
     if (import.meta.env.DEV) {
-      console.log('[Analytics] Consent restored from storage:', savedConsent);
+      console.log("[Analytics] Consent restored from storage:", savedConsent);
     }
   }
 }
@@ -117,7 +136,7 @@ export function restoreConsent(): void {
  * @returns The current consent state or null if not set
  */
 export function getConsentState(): ConsentState | null {
-  return localStorage.getItem(CONSENT_STORAGE_KEY) as ConsentState | null;
+  return readStoredConsent();
 }
 
 /**
@@ -160,7 +179,7 @@ export function resetConsentState(): void {
  */
 export function pushEvent(
   eventName: string,
-  params?: Record<string, string | number | boolean>
+  params?: Record<string, string | number | boolean>,
 ): void {
   const eventData = {
     event: eventName,
@@ -173,7 +192,7 @@ export function pushEvent(
     window.dataLayer.push(eventData);
 
     if (import.meta.env.DEV) {
-      console.log('[Analytics] Event pushed:', eventData);
+      console.log("[Analytics] Event pushed:", eventData);
     }
   } else {
     // Consent not yet granted - queue the event with FIFO eviction
@@ -181,13 +200,16 @@ export function pushEvent(
       // Remove oldest event (first in queue) before adding new one
       const evictedEvent = eventQueue.shift();
       if (import.meta.env.DEV) {
-        console.warn('[Analytics] Queue full, evicting oldest event:', evictedEvent);
+        console.warn(
+          "[Analytics] Queue full, evicting oldest event:",
+          evictedEvent,
+        );
       }
     }
     eventQueue.push(eventData);
 
     if (import.meta.env.DEV) {
-      console.log('[Analytics] Event queued (awaiting consent):', eventData);
+      console.log("[Analytics] Event queued (awaiting consent):", eventData);
     }
   }
 }
@@ -205,9 +227,9 @@ export function trackCheckboxToggle(
   sectionId: string,
   sectionTitle: string,
   itemTitle: string,
-  checked: boolean
+  checked: boolean,
 ): void {
-  pushEvent('checkbox_toggle', {
+  pushEvent("checkbox_toggle", {
     item_id: itemId,
     section_id: sectionId,
     section_title: sectionTitle,
@@ -225,9 +247,9 @@ export function trackCheckboxToggle(
 export function trackSectionComplete(
   sectionId: string,
   sectionTitle: string,
-  itemCount: number
+  itemCount: number,
 ): void {
-  pushEvent('section_complete', {
+  pushEvent("section_complete", {
     section_id: sectionId,
     section_title: sectionTitle,
     item_count: itemCount,
@@ -239,7 +261,7 @@ export function trackSectionComplete(
  * @param percentage - The milestone percentage (25, 50, 75, 100)
  */
 export function trackProgressMilestone(percentage: number): void {
-  pushEvent('progress_milestone', {
+  pushEvent("progress_milestone", {
     percentage,
   });
 }
@@ -249,7 +271,7 @@ export function trackProgressMilestone(percentage: number): void {
  * @param theme - The new theme ('light' or 'dark')
  */
 export function trackThemeChange(theme: string): void {
-  pushEvent('theme_change', {
+  pushEvent("theme_change", {
     theme,
   });
 }
@@ -260,7 +282,7 @@ export function trackThemeChange(theme: string): void {
  * @param sectionTitle - The display title of the section
  */
 export function trackClearAll(sectionId: string, sectionTitle: string): void {
-  pushEvent('clear_all', {
+  pushEvent("clear_all", {
     section_id: sectionId,
     section_title: sectionTitle,
   });
@@ -280,7 +302,7 @@ export function trackPageView(pagePath: string, pageTitle?: string): void {
     params.page_title = pageTitle;
   }
 
-  pushEvent('page_view', params);
+  pushEvent("page_view", params);
 }
 
 /**
@@ -292,7 +314,7 @@ export function trackPageView(pagePath: string, pageTitle?: string): void {
 export function trackExternalLinkClick(
   linkUrl: string,
   linkText?: string,
-  linkContext?: string
+  linkContext?: string,
 ): void {
   const params: Record<string, string> = {
     link_url: linkUrl,
@@ -306,5 +328,5 @@ export function trackExternalLinkClick(
     params.link_context = linkContext;
   }
 
-  pushEvent('external_link_click', params);
+  pushEvent("external_link_click", params);
 }

@@ -1,6 +1,6 @@
-import { useState, useEffect, useCallback } from "react";
-import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
+import { useCallback, useEffect, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { cn } from "@/lib/utils";
 
 interface NavLink {
@@ -25,9 +25,14 @@ const navLinks: NavLink[] = [
  * - Skip to main content link for accessibility
  */
 const Navigation = () => {
-  const [isOpen, setIsOpen] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
   const location = useLocation();
+  const [openPath, setOpenPath] = useState<string | null>(null);
+  const [isMobile, setIsMobile] = useState(() => window.innerWidth < 768);
+  const isOpen = openPath === location.pathname;
+
+  if (openPath !== null && !isOpen) {
+    setOpenPath(null);
+  }
 
   // Check viewport size
   useEffect(() => {
@@ -35,21 +40,15 @@ const Navigation = () => {
       setIsMobile(window.innerWidth < 768);
     };
 
-    checkMobile();
     window.addEventListener("resize", checkMobile);
     return () => window.removeEventListener("resize", checkMobile);
   }, []);
-
-  // Close menu on route change
-  useEffect(() => {
-    setIsOpen(false);
-  }, [location.pathname]);
 
   // Handle Escape key to close menu
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape" && isOpen) {
-        setIsOpen(false);
+        setOpenPath(null);
       }
     };
 
@@ -60,12 +59,12 @@ const Navigation = () => {
   }, [isOpen]);
 
   const toggleMenu = useCallback(() => {
-    setIsOpen((prev) => !prev);
-  }, []);
+    setOpenPath((prev) => (prev === null ? location.pathname : null));
+  }, [location.pathname]);
 
   const handleLinkClick = useCallback(() => {
     if (isMobile) {
-      setIsOpen(false);
+      setOpenPath(null);
     }
   }, [isMobile]);
 
@@ -107,18 +106,17 @@ const Navigation = () => {
       {/* Navigation */}
       <nav
         id="main-navigation"
-        role="navigation"
         aria-label="Main navigation"
         className={cn(
           "transition-all duration-300 ease-out",
           isMobile
             ? cn(
-                "fixed inset-0 z-40 bg-background/95 backdrop-blur-md flex flex-col items-center justify-center",
-                isOpen
-                  ? "opacity-100 visible"
-                  : "opacity-0 invisible pointer-events-none"
-              )
-            : "mb-8"
+              "fixed inset-0 z-40 bg-background/95 backdrop-blur-md flex flex-col items-center justify-center",
+              isOpen
+                ? "opacity-100 visible"
+                : "opacity-0 invisible pointer-events-none",
+            )
+            : "mb-8",
         )}
       >
         <ul
@@ -126,7 +124,7 @@ const Navigation = () => {
             "flex gap-2",
             isMobile
               ? "flex-col items-center gap-4"
-              : "flex-row flex-wrap items-center justify-center"
+              : "flex-row flex-wrap items-center justify-center",
           )}
         >
           {navLinks.map((link) => (
@@ -140,7 +138,7 @@ const Navigation = () => {
                   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
                   isActive(link.to)
                     ? "bg-primary/20 text-primary font-semibold"
-                    : "text-muted-foreground"
+                    : "text-muted-foreground",
                 )}
                 aria-current={isActive(link.to) ? "page" : undefined}
               >

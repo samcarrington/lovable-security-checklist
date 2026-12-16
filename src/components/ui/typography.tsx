@@ -20,13 +20,13 @@ export const PageTitle = React.forwardRef<HTMLHeadingElement, PageTitleProps>(
       ref={ref}
       className={cn(
         "text-fluid-3xl font-bold text-primary font-display leading-tight",
-        className
+        className,
       )}
       {...props}
     >
       {children}
     </h1>
-  )
+  ),
 );
 PageTitle.displayName = "PageTitle";
 
@@ -39,21 +39,22 @@ interface SectionHeadingProps extends React.HTMLAttributes<HTMLHeadingElement> {
   size?: "default" | "lg";
 }
 
-export const SectionHeading = React.forwardRef<HTMLHeadingElement, SectionHeadingProps>(
-  ({ className, children, size = "default", ...props }, ref) => (
-    <h2
-      ref={ref}
-      className={cn(
-        "font-semibold text-foreground font-display",
-        size === "lg" ? "text-fluid-xl" : "text-fluid-lg",
-        className
-      )}
-      {...props}
-    >
-      {children}
-    </h2>
-  )
-);
+export const SectionHeading = React.forwardRef<
+  HTMLHeadingElement,
+  SectionHeadingProps
+>(({ className, children, size = "default", ...props }, ref) => (
+  <h2
+    ref={ref}
+    className={cn(
+      "font-semibold text-foreground font-display",
+      size === "lg" ? "text-fluid-xl" : "text-fluid-lg",
+      className,
+    )}
+    {...props}
+  >
+    {children}
+  </h2>
+));
 SectionHeading.displayName = "SectionHeading";
 
 /**
@@ -70,13 +71,13 @@ export const SubHeading = React.forwardRef<HTMLHeadingElement, SubHeadingProps>(
       ref={ref}
       className={cn(
         "text-xl font-semibold text-foreground font-display",
-        className
+        className,
       )}
       {...props}
     >
       {children}
     </h3>
-  )
+  ),
 );
 SubHeading.displayName = "SubHeading";
 
@@ -92,15 +93,12 @@ export const Lead = React.forwardRef<HTMLParagraphElement, LeadProps>(
   ({ className, children, ...props }, ref) => (
     <p
       ref={ref}
-      className={cn(
-        "text-lg text-muted-foreground max-w-3xl",
-        className
-      )}
+      className={cn("text-lg text-muted-foreground max-w-3xl", className)}
       {...props}
     >
       {children}
     </p>
-  )
+  ),
 );
 Lead.displayName = "Lead";
 
@@ -122,13 +120,13 @@ export const Muted = React.forwardRef<HTMLParagraphElement, MutedProps>(
         size === "xs" && "text-xs",
         size === "sm" && "text-sm",
         size === "base" && "text-base",
-        className
+        className,
       )}
       {...props}
     >
       {children}
     </p>
-  )
+  ),
 );
 Muted.displayName = "Muted";
 
@@ -145,14 +143,11 @@ export const Mono = React.forwardRef<HTMLElement, MonoProps>(
   ({ className, children, as: Component = "span", ...props }, ref) => (
     <Component
       ref={ref as React.Ref<HTMLSpanElement & HTMLParagraphElement>}
-      className={cn(
-        "text-sm text-muted-foreground font-mono",
-        className
-      )}
+      className={cn("text-sm text-muted-foreground font-mono", className)}
       {...props}
     >
       {children}
     </Component>
-  )
+  ),
 );
 Mono.displayName = "Mono";

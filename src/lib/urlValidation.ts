@@ -1,6 +1,6 @@
 /**
  * URL validation utilities for security
- * 
+ *
  * Validates external URLs to prevent XSS attacks via javascript:, data:, or other
  * dangerous URL schemes.
  */
@@ -8,14 +8,14 @@
 /**
  * Allowed URL protocols for external links
  */
-const ALLOWED_PROTOCOLS = ['http:', 'https:'];
+const ALLOWED_PROTOCOLS = ["http:", "https:"];
 
 /**
  * Validates that a URL uses a safe protocol (http or https)
- * 
+ *
  * @param url - The URL to validate
  * @returns true if the URL is valid and uses http/https, false otherwise
- * 
+ *
  * @example
  * isValidExternalUrl('https://example.com') // true
  * isValidExternalUrl('http://example.com')  // true
@@ -23,7 +23,7 @@ const ALLOWED_PROTOCOLS = ['http:', 'https:'];
  * isValidExternalUrl('data:text/html,...')  // false
  */
 export function isValidExternalUrl(url: string): boolean {
-  if (!url || typeof url !== 'string') {
+  if (!url || typeof url !== "string") {
     return false;
   }
 
@@ -38,7 +38,7 @@ export function isValidExternalUrl(url: string): boolean {
 
 /**
  * Sanitizes a URL by returning it only if it's valid, otherwise returns undefined
- * 
+ *
  * @param url - The URL to sanitize
  * @returns The URL if valid, undefined otherwise
  */

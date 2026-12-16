@@ -1,19 +1,19 @@
-import { describe, test, expect, vi, beforeEach, afterEach } from 'vitest';
-import { render, screen, waitFor } from '@testing-library/react';
-import '@testing-library/jest-dom';
-import App from './App';
-import * as analytics from '@/lib/analytics';
+import { render, screen, waitFor } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
+import "@testing-library/jest-dom";
+import * as analytics from "@/lib/analytics";
+import App from "./App";
 
 // Mock the analytics module
-vi.mock('@/lib/analytics', () => ({
+vi.mock("@/lib/analytics", () => ({
   restoreConsent: vi.fn(),
   trackPageView: vi.fn(),
   updateConsent: vi.fn(),
   ConsentState: {
-    GRANTED: 'granted',
-    DENIED: 'denied',
+    GRANTED: "granted",
+    DENIED: "denied",
   },
-  CONSENT_STORAGE_KEY: 'consent_state',
+  CONSENT_STORAGE_KEY: "consent_state",
   getConsentState: vi.fn(),
   isConsentGranted: vi.fn(),
   getEventQueueLength: vi.fn(),
@@ -29,24 +29,26 @@ vi.mock('@/lib/analytics', () => ({
 }));
 
 // Mock the checklist service to prevent actual data loading
-vi.mock('@/services/checklistService', () => ({
-  fetchChecklist: vi.fn(() => Promise.resolve({
-    title: 'Security Checklist',
-    sections: [],
-  })),
+vi.mock("@/services/checklistService", () => ({
+  fetchChecklist: vi.fn(() =>
+    Promise.resolve({
+      title: "Security Checklist",
+      sections: [],
+    }),
+  ),
   loadChecklistState: vi.fn(() => ({})),
   saveChecklistState: vi.fn(),
 }));
 
-describe('App', () => {
+describe("App", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     // Reset window.location to /
-    window.history.pushState({}, 'Test', '/');
+    window.history.pushState({}, "Test", "/");
     // Mock document.title
-    Object.defineProperty(document, 'title', {
+    Object.defineProperty(document, "title", {
       writable: true,
-      value: 'Security Checklist',
+      value: "Security Checklist",
     });
   });
 
@@ -54,40 +56,52 @@ describe('App', () => {
     localStorage.clear();
   });
 
-  describe('initialization', () => {
-    test('calls restoreConsent on mount', () => {
+  describe("initialization", () => {
+    test("calls restoreConsent on mount", () => {
       render(<App />);
 
       expect(analytics.restoreConsent).toHaveBeenCalledTimes(1);
     });
 
-    test('calls trackPageView on mount with correct pathname and title', async () => {
+    test("calls trackPageView on mount with correct pathname and title", async () => {
       render(<App />);
 
       await waitFor(() => {
         expect(analytics.trackPageView).toHaveBeenCalledWith(
           window.location.pathname,
-          'Security Checklist'
+          "Security Checklist",
         );
       });
     });
 
+    test("tracks initial route only once and does not retrack on rerender", async () => {
+      const { rerender } = render(<App />);
+
+      await waitFor(() => {
+        expect(analytics.trackPageView).toHaveBeenCalledTimes(1);
+      });
+
+      rerender(<App />);
+
+      expect(analytics.trackPageView).toHaveBeenCalledTimes(1);
+    });
+
     test('calls trackPageView with pathname "/" on initial load', async () => {
-      window.history.pushState({}, 'Test', '/');
+      window.history.pushState({}, "Test", "/");
 
       render(<App />);
 
       await waitFor(() => {
         expect(analytics.trackPageView).toHaveBeenCalledWith(
-          '/',
-          expect.any(String)
+          "/",
+          expect.any(String),
         );
       });
     });
 
-    test('calls trackPageView with document.title', async () => {
-      const customTitle = 'My Security Checklist';
-      Object.defineProperty(document, 'title', {
+    test("calls trackPageView with document.title", async () => {
+      const customTitle = "My Security Checklist";
+      Object.defineProperty(document, "title", {
         writable: true,
         value: customTitle,
       });
@@ -97,15 +111,15 @@ describe('App', () => {
       await waitFor(() => {
         expect(analytics.trackPageView).toHaveBeenCalledWith(
           expect.any(String),
-          customTitle
+          customTitle,
         );
       });
     });
 
-    test('calls trackPageView with fallback title if document.title is empty', async () => {
-      Object.defineProperty(document, 'title', {
+    test("calls trackPageView with fallback title if document.title is empty", async () => {
+      Object.defineProperty(document, "title", {
         writable: true,
-        value: '',
+        value: "",
       });
 
       render(<App />);
@@ -113,12 +127,12 @@ describe('App', () => {
       await waitFor(() => {
         expect(analytics.trackPageView).toHaveBeenCalledWith(
           expect.any(String),
-          'Security Checklist'
+          "Security Checklist",
         );
       });
     });
 
-    test('calls analytics functions only once on mount', async () => {
+    test("calls analytics functions only once on mount", async () => {
       render(<App />);
 
       await waitFor(() => {
@@ -128,7 +142,7 @@ describe('App', () => {
     });
   });
 
-  describe('routing', () => {
+  describe("routing", () => {
     test('renders Index page at "/" route', async () => {
       render(<App />);
 
@@ -139,8 +153,8 @@ describe('App', () => {
     });
   });
 
-  describe('providers', () => {
-    test('renders ThemeProvider with correct attributes', async () => {
+  describe("providers", () => {
+    test("renders ThemeProvider with correct attributes", async () => {
       const { container } = render(<App />);
 
       // ThemeProvider should be wrapping the app
@@ -152,7 +166,7 @@ describe('App', () => {
       expect(container.firstChild).toBeInTheDocument();
     });
 
-    test('renders QueryClientProvider without errors', async () => {
+    test("renders QueryClientProvider without errors", async () => {
       render(<App />);
 
       // If QueryClientProvider was misconfigured, React Query would throw errors
@@ -161,7 +175,7 @@ describe('App', () => {
       });
     });
 
-    test('all providers wrap the application correctly in correct order', async () => {
+    test("all providers wrap the application correctly in correct order", async () => {
       const { container } = render(<App />);
 
       // App renders without errors, meaning all providers are stacked correctly
@@ -171,8 +185,8 @@ describe('App', () => {
     });
   });
 
-  describe('CookieConsentBanner', () => {
-    test('renders CookieConsentBanner component', async () => {
+  describe("CookieConsentBanner", () => {
+    test("renders CookieConsentBanner component", async () => {
       vi.mocked(analytics.getConsentState).mockReturnValue(null);
 
       render(<App />);
@@ -180,38 +194,42 @@ describe('App', () => {
       // CookieConsentBanner renders when consent state is not yet set
       await waitFor(() => {
         expect(
-          screen.queryByText(/We use cookies to analyze site usage/i)
+          screen.queryByText(/We use cookies to analyze site usage/i),
         ).toBeInTheDocument();
       });
     });
 
-    test('CookieConsentBanner is not shown when consent is already given', async () => {
-      vi.mocked(analytics.getConsentState).mockReturnValue('granted');
+    test("CookieConsentBanner is not shown when consent is already given", async () => {
+      vi.mocked(analytics.getConsentState).mockReturnValue(
+        analytics.ConsentState.GRANTED,
+      );
 
       render(<App />);
 
       await waitFor(() => {
         expect(
-          screen.queryByText(/We use cookies to analyze site usage/i)
+          screen.queryByText(/We use cookies to analyze site usage/i),
         ).not.toBeInTheDocument();
       });
     });
 
-    test('CookieConsentBanner is not shown when consent is already denied', async () => {
-      vi.mocked(analytics.getConsentState).mockReturnValue('denied');
+    test("CookieConsentBanner is not shown when consent is already denied", async () => {
+      vi.mocked(analytics.getConsentState).mockReturnValue(
+        analytics.ConsentState.DENIED,
+      );
 
       render(<App />);
 
       await waitFor(() => {
         expect(
-          screen.queryByText(/We use cookies to analyze site usage/i)
+          screen.queryByText(/We use cookies to analyze site usage/i),
         ).not.toBeInTheDocument();
       });
     });
   });
 
-  describe('integration', () => {
-    test('all initialization and provider setup works together', async () => {
+  describe("integration", () => {
+    test("all initialization and provider setup works together", async () => {
       vi.mocked(analytics.getConsentState).mockReturnValue(null);
 
       render(<App />);
@@ -224,7 +242,7 @@ describe('App', () => {
       });
     });
 
-    test('app handles rapid rerenders without breaking analytics calls', async () => {
+    test("app handles rapid rerenders without breaking analytics calls", async () => {
       const { rerender } = render(<App />);
 
       // Rerender shouldn't cause multiple analytics calls due to useEffect cleanup
@@ -237,7 +255,7 @@ describe('App', () => {
       });
     });
 
-    test('app renders correctly with all components when no consent has been given', async () => {
+    test("app renders correctly with all components when no consent has been given", async () => {
       vi.mocked(analytics.getConsentState).mockReturnValue(null);
 
       const { container } = render(<App />);
